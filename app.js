@@ -95,12 +95,39 @@ function filas(lista) {
     return lista.map(i => `
         <tr>
             <td class="studies__year">${txt(i.anio)}</td>
-            <td>${txt(i.titulo)}${i.lugar ? ` – <span class="studies__lugar">${txt(i.lugar)}</span>` : ""}${i.capacidades ? `<ul class="caps">${i.capacidades.map(c => `<li>${txt(c)}</li>`).join("")}</ul>` : ""}</td>
+            <td>${txt(i.titulo)}${i.lugar ? ` – <span class="studies__lugar">${txt(i.lugar)}</span>` : ""}</td>
         </tr>
     `).join("");
 }
 document.getElementById("tablaFormacion").innerHTML = filas(FORMACION);
 document.getElementById("tablaExperiencia").innerHTML = filas(EXPERIENCIA);
+
+// ============ Capacidades: tarjetas desplegables como las de Habilidades ============
+const contCaps = document.getElementById("gridCapacidades");
+if (contCaps) {
+    contCaps.innerHTML = FORMACION.filter(f => f.capacidades && f.capacidades.length).map(f => `
+        <button class="skill" type="button" aria-expanded="false">
+            <div class="skill__txt">
+                <h5>${txt(f.titulo)}</h5>
+            </div>
+            ${f.lugar ? `<p class="cap__lugar">${txt(f.lugar)}</p>` : ""}
+            <div class="skill__meta">
+                <small class="skill__nivel">${txt(f.anio)}</small>
+                <small>${f.capacidades.length} capacidades <i class="bx bx-chevron-down"></i></small>
+            </div>
+            <ul class="skill__fuentes">
+                ${f.capacidades.map(c => `<li><span>${txt(c)}</span><b><i class="bx bx-check"></i></b></li>`).join("")}
+            </ul>
+        </button>
+    `).join("");
+
+    contCaps.addEventListener("click", e => {
+        const card = e.target.closest(".skill");
+        if (!card) return;
+        const abierta = card.classList.toggle("abierta");
+        card.setAttribute("aria-expanded", abierta);
+    });
+}
 
 // ============ 4. Tarjetas de Proyectos ============
 document.getElementById("gridProyectos").innerHTML = PROYECTOS.map(p => `
