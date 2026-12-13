@@ -40,6 +40,7 @@
 
 html, body {
     overflow-x: hidden; /* evita la barra de desplazamiento horizontal */
+    overflow-x: clip;   /* igual, pero sin romper el "sticky" del banner */
 }
 
 img {
@@ -1762,3 +1763,22 @@ html:has(.page2.entrar) body {
     white-space: nowrap;
     text-transform: none;
 }
+
+/* ===== Inicio compacto en escritorio: con el zoom del navegador al 100%
+   se ve como al 50% (todo más chico y el nombre siempre a la vista) ===== */
+@media screen and (min-width: 1024px) {
+    :root { --z: .6; }
+    .page1 { zoom: var(--z); min-height: calc(100vh / var(--z)); }
+    .page1 .banner {
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+        height: calc(100vh / var(--z));
+        min-height: 0;
+    }
+    html:not(:has(.page2.entrar)) .rrss { zoom: calc(var(--z) + .15); }
+}
+@media screen and (min-width: 1280px) { :root { --z: .68; } }
+@media screen and (min-width: 1700px) { :root { --z: .78; } }
+@media screen and (min-width: 2000px) { :root { --z: .9; } }
+@media screen and (min-width: 2400px) { :root { --z: 1; } }
