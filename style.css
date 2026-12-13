@@ -1637,3 +1637,47 @@ html:has(.page2.entrar) body {
         right: 0;
     }
 }
+
+/*============ Logo "CD" (reemplaza la imagen anterior) ============*/
+.logo {
+    --tam: 80px;
+    width: var(--tam);
+    height: var(--tam);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: calc(var(--tam) * .26);
+    border: calc(var(--tam) * .05) solid transparent;
+    background:
+        linear-gradient(var(--color-blanco), var(--color-blanco)) padding-box,
+        var(--degrade) border-box;
+    box-shadow: 0 8px 22px hsla(var(--tono), 100%, 20%, .25);
+}
+
+.logo__letras {
+    font-size: calc(var(--tam) * .44);
+    font-weight: var(--bold);
+    letter-spacing: -.04em;
+    line-height: 1;
+    background: var(--degrade);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    padding-top: calc(var(--tam) * .04);
+}
+
+.header__logo {
+    --tam: 42px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+}
+
+@media screen and (min-width: 764px) {
+    .banner .logo { --tam: 100px; }
+    .header__logo { --tam: 58px; }
+}
+
+@media screen and (min-width: 1024px) {
+    .banner .logo { --tam: 104px; }
+    .header__logo { --tam: 66px; }
+}
