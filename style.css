@@ -113,7 +113,7 @@ a:focus-visible {
     border-radius: 0 0 20px 20px;
     background:
         linear-gradient(90deg, hsla(var(--tono), 100%, 40%, .75), hsla(var(--complementario), 100%, 48%, .7)),
-        url(../img/IMG-56401.png);
+        url(IMG-56401.png);
     background-size: cover;
     background-position: center;
     display: flex;
