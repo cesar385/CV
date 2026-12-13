@@ -142,11 +142,6 @@ const EXPERIENCIA = [
         titulo: "Desarrollador web freelance – sistemas a medida",
         suma: { web: 35, js: 30 }
     },
-    {
-        anio: "Actualidad",
-        titulo: "Técnico administrativo – Estudio Quintero Carballo & Danderfert",
-        suma: { adm: 15, info: 15 }
-    },
     { anio: "2015 – 2018", titulo: "Terminal de Ómnibus de Federal", suma: { adm: 5 } },
     { anio: "2015 – 2018", titulo: "Remises Federal", suma: {} }
 ];
