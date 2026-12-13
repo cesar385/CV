@@ -1681,3 +1681,31 @@ html:has(.page2.entrar) body {
     .banner .logo { --tam: 104px; }
     .header__logo { --tam: 66px; }
 }
+
+/*============ Logo: ícono de CV + insignia "CD" ============*/
+.logo {
+    position: relative;
+}
+
+.logo__icono {
+    width: 72%;
+    height: 72%;
+    display: block;
+}
+
+.logo .logo__letras {
+    position: absolute;
+    right: calc(var(--tam) * -.16);
+    bottom: calc(var(--tam) * -.14);
+    font-size: calc(var(--tam) * .2);
+    padding: calc(var(--tam) * .05) calc(var(--tam) * .09) calc(var(--tam) * .04);
+    border-radius: 999px;
+    background: var(--degrade);
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: var(--color-blanco);
+    color: var(--color-blanco);
+    letter-spacing: .02em;
+    border: 2px solid var(--color-blanco);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .2);
+}
