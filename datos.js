@@ -9,6 +9,8 @@
    Para agregar un curso nuevo: copiá un bloque { ... }, pegalo en la
    lista que corresponda y cambiá los datos. En "suma" poné cuántos
    puntos le da a cada habilidad (usá los "id" de HABILIDADES).
+   En "capacidades" van las capacidades del perfil de egresado de
+   cada título (se muestran debajo del título en "Formación").
    Si ponés  enCurso: true  cuenta la mitad de los puntos hasta que
    lo termines (después borrás esa línea).
    ===================================================================== */
@@ -26,14 +28,30 @@ const HABILIDADES = [
 const FORMACION = [
     {
         anio: "En curso",
-        titulo: "Tecnicatura Universitaria (TUOEA)",
-        lugar: "Fac. de Ciencias de la Administración, UNER",
+        titulo: "Tec. Univ. en Organización de Empresas Agropecuarias (TUOEA)",
+        capacidades: [
+            "Relevar, sistematizar y analizar información de la empresa agropecuaria",
+            "Colaborar en planes estratégicos de empresas agropecuarias",
+            "Gestión sustentable de producción, comercialización y valor agregado",
+            "Aplicación de normativa y control de calidad agroindustrial",
+            "Responsabilidad social y desarrollo rural",
+            "Gestión de recursos humanos en la empresa agropecuaria"
+        ],
+        lugar: "Fac. de Ciencias Agropecuarias, UNER",
         enCurso: true,
         suma: { adm: 20, datos: 10 }
     },
     {
         anio: "2026",
         titulo: "Técnico en Administración",
+        capacidades: [
+            "Gestión de compras, ventas, recursos y costos",
+            "Registración contable y procedimientos administrativos",
+            "Administración de RR.HH., finanzas y logística",
+            "Marketing tradicional y digital",
+            "Planificación y control con herramientas informáticas",
+            "Gestión de emprendimientos propios"
+        ],
         lugar: "Instituto Superior Politécnico Córdoba",
         suma: { adm: 30, info: 10 }
     },
@@ -64,12 +82,28 @@ const FORMACION = [
     {
         anio: "Egresado",
         titulo: "Técnico Universitario en Gestión e Innovación Pública",
+        capacidades: [
+            "Liderar procesos de cambio organizacional",
+            "Gestionar la innovación en el ámbito público",
+            "Mejorar la gestión del talento humano",
+            "Diseño, implementación y evaluación de la acción pública",
+            "Evaluar la adopción de nuevas tecnologías en el Estado",
+            "Articular actores públicos, privados y de la sociedad civil"
+        ],
         lugar: "Fac. de Trabajo Social, UNER",
         suma: { adm: 15, datos: 10 }
     },
     {
         anio: "2020 – En curso",
         titulo: "Profesorado de Ed. Secundaria en Biología",
+        capacidades: [
+            "Planificar y contextualizar la enseñanza de las ciencias naturales",
+            "Diseñar recursos didácticos: laboratorio y TIC",
+            "Atender la diversidad y la inclusión en el aula",
+            "Evaluación multidimensional de aprendizajes y enseñanza",
+            "Implementar los diseños curriculares de secundaria",
+            "Trabajo colaborativo en la institución educativa"
+        ],
         lugar: "I.S.F.D. Dr. Luis E. Arienti",
         enCurso: true,
         suma: { doc: 30 }
@@ -83,6 +117,14 @@ const FORMACION = [
     {
         anio: "2014 – 2019",
         titulo: "Profesor de Ed. Secundaria en Matemática",
+        capacidades: [
+            "Transformar los saberes matemáticos en contenidos enseñables",
+            "Planificar y contextualizar la enseñanza",
+            "Diseñar recursos didácticos y usar TIC",
+            "Atender la diversidad y la inclusión en el aula",
+            "Evaluación multidimensional de aprendizajes y enseñanza",
+            "Implementar los diseños curriculares de secundaria"
+        ],
         lugar: "",
         suma: { doc: 45, datos: 15 }
     }
