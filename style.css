@@ -1709,3 +1709,9 @@ html:has(.page2.entrar) body {
     border: 2px solid var(--color-blanco);
     box-shadow: 0 3px 8px rgba(0, 0, 0, .2);
 }
+
+/*============ Logo: solo el ícono de CV (sin iniciales) ============*/
+.logo__icono {
+    width: 78%;
+    height: 78%;
+}
