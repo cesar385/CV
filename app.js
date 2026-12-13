@@ -53,6 +53,7 @@ contSkills.innerHTML = habilidades.map(h => `
         <div class="skill__loader--ex">
             <div class="skill__loader--int"></div>
         </div>
+        ${h.claves && h.claves.length ? `<p class="skill__claves">${h.claves.map(c => `<span>${txt(c)}</span>`).join("")}</p>` : ""}
         <div class="skill__meta">
             <small class="skill__nivel">${etiqueta(h.nivel)}</small>
             <small>${h.aportes.length} ${h.aportes.length === 1 ? "fuente" : "fuentes"} <i class="bx bx-chevron-down"></i></small>
@@ -239,3 +240,38 @@ if (btnReel) {
         document.addEventListener("keydown", porTecla);
     });
 }
+
+
+// ============ Datos estructurados (schema.org) para buscadores y lectores de CV (ATS) ============
+(function () {
+    try {
+        const titulos = FORMACION.filter(f => f.egreso);
+        const claves = HABILIDADES.flatMap(h => [h.nombre, ...(h.claves || [])]);
+        const ld = {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            name: "Julio Cesar Danderfert",
+            jobTitle: ["Técnico Superior en Administración", "Profesor de Educación Secundaria en Matemática", "Técnico Universitario en Gestión e Innovación Pública", "Desarrollador web"],
+            address: { "@type": "PostalAddress", addressLocality: "Federal", addressRegion: "Entre Ríos", addressCountry: "AR" },
+            email: "mailto:cesardanderfert.95@gmail.com",
+            url: location.origin + location.pathname,
+            sameAs: ["https://www.linkedin.com/in/cesardanderfert/", "https://github.com/cesar385"],
+            knowsAbout: [...new Set(claves)],
+            hasCredential: titulos.map(f => ({
+                "@type": "EducationalOccupationalCredential",
+                name: f.titulo,
+                credentialCategory: "Título",
+                dateCreated: f.egreso,
+                recognizedBy: f.lugar ? { "@type": "Organization", name: f.lugar } : undefined
+            }))
+        };
+        const tag = document.createElement("script");
+        tag.type = "application/ld+json";
+        tag.textContent = JSON.stringify(ld);
+        document.head.appendChild(tag);
+        const meta = document.createElement("meta");
+        meta.name = "keywords";
+        meta.content = [...new Set(claves)].join(", ");
+        document.head.appendChild(meta);
+    } catch (e) { /* no frena el CV */ }
+})();

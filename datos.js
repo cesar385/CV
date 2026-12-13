@@ -14,12 +14,13 @@
    ===================================================================== */
 
 const HABILIDADES = [
-    { id: "web", nombre: "HTML y CSS" },
-    { id: "js", nombre: "JavaScript" },
-    { id: "datos", nombre: "Análisis de datos" },
-    { id: "info", nombre: "Informática y ofimática" },
-    { id: "adm", nombre: "Administración" },
-    { id: "doc", nombre: "Docencia" }
+    { id: "web", nombre: "Desarrollo web (HTML5 y CSS3)", claves: ["HTML5", "CSS3", "Diseño responsive", "Git y GitHub", "GitHub Pages", "Vercel", "UX/UI"] },
+    { id: "js", nombre: "JavaScript y desarrollo de software", claves: ["JavaScript (ES6+)", "Firebase", "APIs REST", "Aplicaciones web", "Sistemas a medida"] },
+    { id: "datos", nombre: "Análisis de datos", claves: ["Power BI", "Python", "Excel", "Estadística", "Dashboards e informes", "Data Science", "Big Data"] },
+    { id: "info", nombre: "Microsoft Office y soporte IT", claves: ["Microsoft Excel", "Microsoft Word", "PowerPoint", "Google Workspace", "Soporte técnico", "ITIL 4", "Sistemas de gestión"] },
+    { id: "adm", nombre: "Gestión administrativa y contable", claves: ["Procedimientos administrativos", "Registración contable", "Compras y ventas", "Costos", "Finanzas", "Logística", "Marketing digital", "Gestión de proyectos", "Gestión pública"] },
+    { id: "rrhh", nombre: "Recursos Humanos (RR.HH.)", claves: ["Gestión del talento", "Administración de personal", "Gestión del cambio", "Cambio organizacional", "Sistemas de RR.HH."] },
+    { id: "doc", nombre: "Docencia y capacitación", claves: ["Planificación didáctica", "Evaluación de aprendizajes", "Recursos TIC", "Educación inclusiva", "Capacitación laboral", "Comunicación efectiva"] }
 ];
 
 /* ---------- Formación (títulos, carreras y cursos) ---------- */
@@ -37,28 +38,28 @@ const FORMACION = [
             "Responsabilidad social y desarrollo rural",
             "Gestión de recursos humanos en la empresa agropecuaria"
         ],
-        suma: { datos: 10, adm: 20 }
+        suma: { datos: 10, adm: 20, rrhh: 10 }
     },
     {
         anio: "2026",
         titulo: "Técnico Superior en Administración",
         egreso: "2026",
         capacidades: [
-            "Gestión de compras, ventas, recursos y costos",
-            "Registración contable y procedimientos administrativos",
-            "Administración de RR.HH., finanzas y logística",
-            "Marketing tradicional y digital",
-            "Planificación y control con herramientas informáticas",
-            "Gestión de emprendimientos propios"
+            "Gestionar compras, ventas, recursos y costos",
+            "Realizar registración contable y procedimientos administrativos",
+            "Administrar recursos humanos (RR.HH.), finanzas y logística",
+            "Planificar y controlar la gestión con Excel y sistemas informáticos",
+            "Implementar estrategias de marketing tradicional y digital",
+            "Formular y gestionar proyectos y emprendimientos"
         ],
         lugar: "Instituto Superior Politécnico Córdoba",
-        suma: { adm: 30, info: 10 }
+        suma: { adm: 30, info: 10, rrhh: 20 }
     },
     {
         anio: "2026",
         titulo: "Auxiliar en Administración · Auxiliar en RR.HH.",
         lugar: "Secretaría de Comercio de Córdoba",
-        suma: { adm: 15 }
+        suma: { adm: 15, rrhh: 25 }
     },
     {
         anio: "2025",
@@ -84,14 +85,14 @@ const FORMACION = [
         egreso: "2026",
         lugar: "Facultad de Trabajo Social, UNER",
         capacidades: [
-            "Liderar procesos de cambio organizacional",
-            "Gestionar la innovación en el ámbito público",
-            "Mejorar la gestión del talento humano",
-            "Diseño, implementación y evaluación de la acción pública",
-            "Evaluar la adopción de nuevas tecnologías en el Estado",
+            "Liderar procesos de cambio organizacional y gestión del cambio",
+            "Gestionar proyectos de innovación y transformación digital",
+            "Mejorar la gestión del talento humano (RR.HH.)",
+            "Diseñar, implementar y evaluar políticas y programas públicos",
+            "Evaluar e incorporar nuevas tecnologías en organizaciones",
             "Articular actores públicos, privados y de la sociedad civil"
         ],
-        suma: { datos: 10, adm: 15 }
+        suma: { datos: 10, adm: 15, rrhh: 15 }
     },
     {
         anio: "2020 – En curso",
@@ -119,12 +120,12 @@ const FORMACION = [
         titulo: "Profesor de Educación Secundaria en Matemática",
         egreso: "2019",
         capacidades: [
-            "Transformar los saberes matemáticos en contenidos enseñables",
-            "Planificar y contextualizar la enseñanza",
-            "Diseñar recursos didácticos y usar TIC",
-            "Atender la diversidad y la inclusión en el aula",
-            "Evaluación multidimensional de aprendizajes y enseñanza",
-            "Implementar los diseños curriculares de secundaria"
+            "Planificar y dictar clases de Matemática según el diseño curricular",
+            "Diseñar materiales didácticos y recursos digitales (TIC)",
+            "Evaluar aprendizajes con criterios e instrumentos de evaluación",
+            "Adaptar la enseñanza a la diversidad y la educación inclusiva",
+            "Comunicar contenidos complejos con claridad: resolución de problemas y estadística",
+            "Trabajar en equipo con docentes, directivos y familias"
         ],
         lugar: "Instituto Superior de Formación Docente \"Dr. Luis Arienti\"",
         suma: { doc: 45, datos: 15 }
@@ -162,7 +163,7 @@ const PROYECTOS = [
         titulo: "WorkNova Talent Suite",
         descripcion: "Sistema de gestión de recursos humanos.",
         url: "https://cesar385.github.io/workNova/",
-        suma: { web: 12, js: 12, adm: 5 }
+        suma: { web: 12, js: 12, adm: 5, rrhh: 10 }
     },
     {
         titulo: "Doña Norma",

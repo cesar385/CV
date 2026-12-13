@@ -302,7 +302,7 @@ function escribirDatos(d) {
    - enCurso: true → cuenta la mitad de los puntos hasta que lo termines.
    ===================================================================== */
 `;
-    const habs = "[\n" + d.HABILIDADES.map(h => `    { id: ${JSON.stringify(h.id)}, nombre: ${JSON.stringify(h.nombre)} }`).join(",\n") + "\n]";
+    const habs = "[\n" + d.HABILIDADES.map(h => `    { id: ${JSON.stringify(h.id)}, nombre: ${JSON.stringify(h.nombre)}${h.claves && h.claves.length ? ", claves: " + JSON.stringify(h.claves).replace(/","/g, '", "') : ""} }`).join(",\n") + "\n]";
     return cab + "\nconst HABILIDADES = " + habs + ";\n\n" +
         "/* ---------- Formación (títulos, carreras y cursos) ---------- */\nconst FORMACION = " + aJS(d.FORMACION, 0) + ";\n\n" +
         "/* ---------- Experiencia laboral ---------- */\nconst EXPERIENCIA = " + aJS(d.EXPERIENCIA, 0) + ";\n\n" +
@@ -533,7 +533,8 @@ function abrirForm(i) {
 
     let html = "";
     if (seccion === "HABILIDADES") {
-        html = `<div class="campo"><label>Nombre de la habilidad</label><input name="nombre" value="${esc(it.nombre)}" placeholder="Ej: Diseño gráfico"></div>`;
+        html = `<div class="campo"><label>Nombre de la habilidad</label><input name="nombre" value="${esc(it.nombre)}" placeholder="Ej: Diseño gráfico"></div> +
+            `<div class="campo"><label>Palabras clave para los ATS (una por línea)</label><textarea name="claves" placeholder="Ej: Microsoft Excel&#10;Atención al cliente">${esc((it.claves || []).join("\n"))}</textarea></div>`;
     } else {
         html += `<div class="campo"><label>Título / nombre</label><input name="titulo" value="${esc(it.titulo)}" placeholder="Ej: Curso de Excel avanzado"></div>`;
         if (seccion !== "PROYECTOS") {
@@ -579,7 +580,9 @@ $("btnGuardar").onclick = () => {
             id = nombre.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "").slice(0, 12) || "hab";
             let base = id, n = 2; while (datos.HABILIDADES.some(h => h.id === id)) id = base + n++;
         }
+        const claves = v("claves").split("\n").map(x => x.trim()).filter(Boolean);
         it = { id, nombre };
+        if (claves.length) it.claves = claves;
     } else {
         const titulo = v("titulo"); if (!titulo) return alert("Poné el título.");
         it = { ...previo };
