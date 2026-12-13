@@ -1204,3 +1204,57 @@ a:focus-visible {
         border-radius: 0;
     }
 }
+
+/*============ Botones con degradé (se oscurecen un poco al pasar el mouse) ============*/
+.section__btns a,
+.section__btns a:nth-child(2) {
+    background: var(--degrade);
+    background-size: 100%;
+    transition: filter .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+.section__btns a:hover,
+.section__btns a:nth-child(2):hover {
+    background: var(--degrade);
+    filter: brightness(.85) saturate(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px hsla(var(--tono), 100%, 30%, .25);
+}
+
+/*============ Barra "Contactame" como la original (título blanco) ============*/
+.rrss__txt {
+    background: var(--color-blanco);
+}
+
+.rrss__txt p {
+    color: var(--color-principal-oscuro);
+}
+
+.rrss__txt span {
+    color: var(--color-principal-oscuro);
+}
+
+@media screen and (min-width: 1024px) {
+    .rrss__txt {
+        background: var(--color-blanco);
+        box-shadow: -4px 0 12px hsla(var(--contraste), 60%, 10%, .12);
+    }
+}
+
+/* Íconos: al pasar el mouse se pintan con el degradé magenta-amarillo */
+.rrss__icons a:hover {
+    color: var(--color-blanco);
+    transform: scale(1.2);
+}
+
+.rrss__icons a .bx {
+    display: inline-block;
+}
+
+.rrss__icons a:hover .bx {
+    background: var(--degrade);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
