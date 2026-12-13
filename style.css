@@ -1156,3 +1156,51 @@ a:focus-visible {
         font-size: 2.6rem;
     }
 }
+
+/*============ Barra "Contactame" unida a los íconos ============*/
+/* Celular y tablet: una sola tarjeta (título magenta arriba, íconos abajo) */
+.rrss {
+    box-shadow: 0 8px 24px hsla(var(--contraste), 60%, 10%, .25);
+    border-radius: 1.2rem;
+}
+
+.rrss__txt {
+    width: 100%;
+    text-align: center;
+    background: var(--color-principal);
+    border-radius: 1.2rem 1.2rem 0 0;
+    box-shadow: none;
+    padding: .35rem 1rem;
+}
+
+.rrss__txt p, .rrss__txt span {
+    color: var(--color-blanco);
+}
+
+.rrss__icons {
+    border-radius: 0 0 1.2rem 1.2rem;
+}
+
+/* Escritorio: una sola pieza pegada al borde derecho */
+@media screen and (min-width: 1024px) {
+    .rrss {
+        align-items: stretch; /* el título toma el mismo alto que los íconos */
+        border-radius: 1.5rem 0 0 1.5rem;
+    }
+
+    .rrss__txt {
+        width: auto;
+        margin-right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem .7rem;
+        background: var(--color-principal);
+        /* está rotado 180°, por eso el redondeo se escribe a la derecha */
+        border-radius: 0 1.5rem 1.5rem 0;
+    }
+
+    .rrss__icons {
+        border-radius: 0;
+    }
+}
