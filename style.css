@@ -1258,3 +1258,81 @@ a:focus-visible {
     -webkit-text-fill-color: transparent;
     color: transparent;
 }
+
+/*============ Barras de habilidades mejoradas ============*/
+/* Riel rosado claro con relieve y relleno en degradé magenta → amarillo */
+.skill__loader--ex {
+    position: relative;
+    padding: 3px;
+    background-color: var(--color-principal-medio);
+    box-shadow: inset 0 1px 3px hsla(var(--tono), 100%, 20%, .25);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.skill__loader--int {
+    position: relative;
+    z-index: 1;
+    height: 8px;
+    width: var(--nivel, 0%);
+    background: var(--degrade);
+    border-radius: 999px;
+    box-shadow: 0 0 8px hsla(var(--tono), 100%, 45%, .45);
+    overflow: hidden;
+}
+
+/* Brillo que recorre la barra */
+.skill__loader--int::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -40%;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, hsla(0, 0%, 100%, .55), transparent);
+    animation: brillo 2.8s ease-in-out 1.3s infinite;
+}
+
+@keyframes brillo {
+    0%   { left: -40%; }
+    60%  { left: 110%; }
+    100% { left: 110%; }
+}
+
+/* Llenado con rebote suave al cargar */
+.section__skills.cargadas .skill__loader--int {
+    animation: cargar 1.4s cubic-bezier(.22, 1.2, .36, 1);
+}
+
+.skill__txt span {
+    background: var(--degrade);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.skill:hover .skill__loader--int {
+    box-shadow: 0 0 14px hsla(var(--tono), 100%, 50%, .6);
+}
+
+@media screen and (min-width: 764px) {
+    .skill__loader--ex {
+        padding: 4px;
+        background-color: var(--color-principal-medio);
+    }
+
+    .skill__loader--int {
+        height: 10px;
+        background: var(--degrade);
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .skill__loader--ex {
+        padding: 5px;
+    }
+
+    .skill__loader--int {
+        height: 12px;
+    }
+}
