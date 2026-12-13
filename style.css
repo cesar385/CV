@@ -1453,3 +1453,20 @@ html:has(.page2.entrar),
 html:has(.page2.entrar) body {
     overflow: hidden;
 }
+
+/*============ Foto de "Sobre mí" (escritorio): ocupa todo el alto al hacer scroll ============*/
+@media screen and (min-width: 1024px) {
+    .info__photo {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        margin-top: -100px; /* sube detrás de la barra superior */
+        z-index: 1;
+    }
+
+    .info__img {
+        margin-top: 0;
+        height: 100%;
+        object-position: 55% 30%;
+    }
+}
