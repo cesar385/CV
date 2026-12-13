@@ -1,29 +1,25 @@
 /* =====================================================================
-   DATOS DEL CV  —  Este es el ÚNICO archivo que hay que editar.
+   DATOS DEL CV  —  Se edita desde el panel: cesar385.github.io/CV/admin.html
+   (también se puede editar a mano).
 
    Las barras de "Habilidades" se calculan solas sumando los puntos
    que aporta cada curso, título, trabajo o proyecto (máximo 100%).
-   Las tablas de Formación, Experiencia y Proyectos también se arman
-   solas con esta misma lista.
+   Las tablas de Formación y Experiencia también se arman solas con
+   esta misma lista.
 
-   Para agregar un curso nuevo: copiá un bloque { ... }, pegalo en la
-   lista que corresponda y cambiá los datos. En "suma" poné cuántos
-   puntos le da a cada habilidad (usá los "id" de HABILIDADES).
-   Las tarjetas de "Capacidades" muestran solo los títulos con
-   egreso: "año" (los ya obtenidos).
-   En "capacidades" van las capacidades del perfil de egresado de
-   cada título (se muestran debajo del título en "Formación").
-   Si ponés  enCurso: true  cuenta la mitad de los puntos hasta que
-   lo termines (después borrás esa línea).
+   - suma: puntos que le da a cada habilidad (usá los "id" de HABILIDADES).
+   - egreso: "año" → el título aparece en las tarjetas de "Capacidades".
+   - capacidades: lista de capacidades del perfil de egresado.
+   - enCurso: true → cuenta la mitad de los puntos hasta que lo termines.
    ===================================================================== */
 
 const HABILIDADES = [
-    { id: "web",   nombre: "HTML y CSS" },
-    { id: "js",    nombre: "JavaScript" },
+    { id: "web", nombre: "HTML y CSS" },
+    { id: "js", nombre: "JavaScript" },
     { id: "datos", nombre: "Análisis de datos" },
-    { id: "info",  nombre: "Informática y ofimática" },
-    { id: "adm",   nombre: "Administración" },
-    { id: "doc",   nombre: "Docencia" }
+    { id: "info", nombre: "Informática y ofimática" },
+    { id: "adm", nombre: "Administración" },
+    { id: "doc", nombre: "Docencia" }
 ];
 
 /* ---------- Formación (títulos, carreras y cursos) ---------- */
@@ -31,6 +27,8 @@ const FORMACION = [
     {
         anio: "En curso",
         titulo: "Tec. Univ. en Organización de Empresas Agropecuarias (TUOEA)",
+        lugar: "Facultad de Ciencias Agropecuarias, UNER",
+        enCurso: true,
         capacidades: [
             "Relevar, sistematizar y analizar información de la empresa agropecuaria",
             "Colaborar en planes estratégicos de empresas agropecuarias",
@@ -39,9 +37,7 @@ const FORMACION = [
             "Responsabilidad social y desarrollo rural",
             "Gestión de recursos humanos en la empresa agropecuaria"
         ],
-        lugar: "Fac. de Ciencias Agropecuarias, UNER",
-        enCurso: true,
-        suma: { adm: 20, datos: 10 }
+        suma: { datos: 10, adm: 20 }
     },
     {
         anio: "2026",
@@ -142,8 +138,16 @@ const EXPERIENCIA = [
         titulo: "Desarrollador web freelance – sistemas a medida",
         suma: { web: 35, js: 30 }
     },
-    { anio: "2015 – 2018", titulo: "Terminal de Ómnibus de Federal", suma: { adm: 5 } },
-    { anio: "2015 – 2018", titulo: "Remises Federal", suma: {} }
+    {
+        anio: "2015 – 2018",
+        titulo: "Terminal de Ómnibus de Federal",
+        suma: { adm: 5 }
+    },
+    {
+        anio: "2015 – 2018",
+        titulo: "Remises Federal",
+        suma: {}
+    }
 ];
 
 /* ---------- Proyectos (también suman a las habilidades) ---------- */
