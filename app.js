@@ -95,7 +95,7 @@ function filas(lista) {
     return lista.map(i => `
         <tr>
             <td class="studies__year">${txt(i.anio)}</td>
-            <td>${txt(i.titulo)}${i.lugar ? ` – <span class="studies__lugar">${txt(i.lugar)}</span>` : ""}</td>
+            <td>${txt(i.titulo)}${i.lugar ? ` – <span class="studies__lugar">${txt(i.lugar)}</span>` : ""}${i.capacidades ? `<ul class="caps">${i.capacidades.map(c => `<li>${txt(c)}</li>`).join("")}</ul>` : ""}</td>
         </tr>
     `).join("");
 }
