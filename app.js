@@ -132,7 +132,8 @@ if (contCaps) {
 }
 
 // ============ 4. Tarjetas de Proyectos ============
-document.getElementById("gridProyectos").innerHTML = PROYECTOS.map(p => `
+const gridProy = document.getElementById("gridProyectos");
+if (gridProy) gridProy.innerHTML = PROYECTOS.map(p => `
     <a class="project" href="${txt(p.url)}" target="_blank" rel="noopener">
         <h4>${txt(p.titulo)}</h4>
         <p>${txt(p.descripcion)}</p>
