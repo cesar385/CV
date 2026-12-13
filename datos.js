@@ -9,6 +9,8 @@
    Para agregar un curso nuevo: copiá un bloque { ... }, pegalo en la
    lista que corresponda y cambiá los datos. En "suma" poné cuántos
    puntos le da a cada habilidad (usá los "id" de HABILIDADES).
+   Las tarjetas de "Capacidades" muestran solo los títulos con
+   egreso: "año" (los ya obtenidos).
    En "capacidades" van las capacidades del perfil de egresado de
    cada título (se muestran debajo del título en "Formación").
    Si ponés  enCurso: true  cuenta la mitad de los puntos hasta que
@@ -43,7 +45,8 @@ const FORMACION = [
     },
     {
         anio: "2026",
-        titulo: "Técnico en Administración",
+        titulo: "Técnico Superior en Administración",
+        egreso: "2026",
         capacidades: [
             "Gestión de compras, ventas, recursos y costos",
             "Registración contable y procedimientos administrativos",
@@ -80,8 +83,9 @@ const FORMACION = [
         suma: { doc: 25 }
     },
     {
-        anio: "Egresado",
+        anio: "2026",
         titulo: "Técnico Universitario en Gestión e Innovación Pública",
+        egreso: "2026",
         capacidades: [
             "Liderar procesos de cambio organizacional",
             "Gestionar la innovación en el ámbito público",
@@ -116,7 +120,8 @@ const FORMACION = [
     },
     {
         anio: "2014 – 2019",
-        titulo: "Profesor de Ed. Secundaria en Matemática",
+        titulo: "Profesor de Educación Secundaria en Matemática",
+        egreso: "2019",
         capacidades: [
             "Transformar los saberes matemáticos en contenidos enseñables",
             "Planificar y contextualizar la enseñanza",
