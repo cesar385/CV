@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel del CV | Julio Cesar Danderfert</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+<style>
+:root {
+    --mag: hsl(324, 100%, 40%);
+    --mag-osc: hsl(324, 100%, 15%);
+    --mag-med: hsl(324, 100%, 86%);
+    --mag-cla: hsl(324, 100%, 98%);
+    --ama: hsl(54, 100%, 48%);
+    --osc: hsl(214, 13%, 10%);
+    --gris: hsl(214, 15%, 40%);
+    --borde: hsl(214, 20%, 88%);
+    --fondo: hsl(214, 30%, 97%);
+    --verde: hsl(145, 63%, 35%);
+    --rojo: hsl(0, 70%, 48%);
+    --degrade: linear-gradient(90deg, var(--mag), var(--ama));
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { background: var(--fondo); color: var(--osc); min-height: 100vh; }
+button, input, textarea, select { font: inherit; }
+a { color: var(--mag); }
+
+/* barra superior */
+.top {
+    background: var(--degrade); color: #fff; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    position: sticky; top: 0; z-index: 10; box-shadow: 0 4px 16px rgba(0,0,0,.15);
+}
+.top h1 { font-size: 20px; display: flex; align-items: center; gap: 10px; }
+.top h1 img { width: 38px; height: 38px; background: #fff; border-radius: 10px; padding: 3px; }
+.top .acciones { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.estado { font-size: 13px; background: rgba(255,255,255,.2); padding: 6px 12px; border-radius: 999px; }
+
+.btn {
+    border: none; border-radius: 12px; padding: 10px 16px; cursor: pointer; font-weight: 600; font-size: 14px;
+    display: inline-flex; align-items: center; gap: 6px; transition: .2s filter, .2s transform;
+}
+.btn:hover { filter: brightness(.92); transform: translateY(-1px); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.btn--prim { background: var(--degrade); color: #fff; }
+.btn--blanco { background: #fff; color: var(--mag); }
+.btn--sec { background: var(--mag-cla); color: var(--mag); border: 1px solid var(--mag-med); }
+.btn--peligro { background: #fff; color: var(--rojo); border: 1px solid hsl(0, 70%, 85%); }
+.btn--chico { padding: 6px 10px; font-size: 13px; border-radius: 9px; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+/* tarjetas */
+.card { background: #fff; border: 1px solid var(--borde); border-radius: 18px; padding: 22px; margin-bottom: 20px; }
+.card h2 { font-size: 20px; color: var(--mag-osc); margin-bottom: 6px; }
+.card p.ayuda { color: var(--gris); font-size: 14px; margin-bottom: 14px; }
+
+/* acceso */
+.acceso { max-width: 620px; margin: 40px auto; }
+.acceso ol { margin: 12px 0 18px 20px; color: var(--gris); font-size: 14px; line-height: 1.7; }
+.campo { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.campo label { font-size: 13px; font-weight: 600; color: var(--mag-osc); }
+.campo input, .campo textarea, .campo select {
+    border: 1px solid var(--borde); border-radius: 10px; padding: 10px 12px; font-size: 14px; background: #fff; width: 100%;
+}
+.campo input:focus, .campo textarea:focus { outline: 2px solid var(--mag-med); border-color: var(--mag); }
+.campo textarea { min-height: 110px; resize: vertical; }
+.check { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 10px; }
+.msg { font-size: 14px; padding: 10px 14px; border-radius: 10px; margin-top: 10px; display: none; }
+.msg--error { display: block; background: hsl(0, 80%, 96%); color: var(--rojo); }
+.msg--ok { display: block; background: hsl(145, 60%, 94%); color: var(--verde); }
+
+/* diseño del panel */
+.grid { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+.lateral { position: sticky; top: 84px; }
+
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.tab {
+    border: 1px solid var(--borde); background: #fff; border-radius: 999px; padding: 8px 16px;
+    cursor: pointer; font-weight: 600; font-size: 14px; color: var(--gris);
+}
+.tab.activa { background: var(--degrade); color: #fff; border-color: transparent; }
+.tab span { font-weight: 400; opacity: .8; }
+
+/* listas */
+.item {
+    border: 1px solid var(--borde); border-left: 4px solid var(--mag); border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 10px; display: flex; gap: 12px; align-items: flex-start; background: #fff;
+}
+.item__txt { flex: 1; min-width: 0; }
+.item__titulo { font-weight: 600; color: var(--mag-osc); }
+.item__sub { font-size: 13px; color: var(--gris); }
+.item__chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.chip { font-size: 11.5px; background: var(--mag-cla); color: var(--mag); border: 1px solid var(--mag-med); border-radius: 999px; padding: 2px 8px; }
+.chip--verde { background: hsl(145, 60%, 94%); color: var(--verde); border-color: hsl(145, 50%, 80%); }
+.item__btns { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+
+/* barras de habilidades (vista previa) */
+.hab { margin-bottom: 12px; }
+.hab__top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--mag-osc); }
+.hab__top b { background: var(--degrade); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.hab__riel { height: 12px; background: var(--mag-med); border-radius: 999px; padding: 2px; margin-top: 4px; }
+.hab__fill { height: 100%; background: var(--degrade); border-radius: 999px; transition: width .5s; }
+.hab__delta { font-size: 12px; font-weight: 600; margin-left: 6px; }
+.hab__delta.mas { color: var(--verde); }
+.hab__delta.menos { color: var(--rojo); }
+
+/* modal */
+.modal { position: fixed; inset: 0; background: rgba(10, 14, 20, .55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+.modal.abierto { display: flex; }
+.modal__caja { background: #fff; border-radius: 18px; width: min(720px, 100%); max-height: 92vh; overflow-y: auto; padding: 22px; }
+.modal__caja h3 { color: var(--mag-osc); margin-bottom: 14px; }
+.fila2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 600px) { .fila2 { grid-template-columns: 1fr; } }
+.puntos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.puntos label { font-size: 12px; color: var(--gris); font-weight: 600; }
+.puntos input { width: 100%; border: 1px solid var(--borde); border-radius: 8px; padding: 6px 8px; }
+.modal__pie { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.oculto { display: none !important; }
+.cambios { font-size: 13px; color: var(--gris); margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+    <h1><img src="cv-icono.svg" alt=""> Panel de mi CV</h1>
+    <div class="acciones">
+        <span class="estado" id="estado">Sin conectar</span>
+        <a class="btn btn--blanco btn--chico" href="./" target="_blank" rel="noopener"><i class="bx bx-show"></i> Ver CV</a>
+        <button class="btn btn--blanco btn--chico oculto" id="btnSalir"><i class="bx bx-log-out"></i> Salir</button>
+    </div>
+</header>
+
+<main>
+    <!-- ============ ACCESO ============ -->
+    <section class="card acceso" id="vistaAcceso">
+        <h2>Ingresar</h2>
+        <p class="ayuda">El panel guarda tus cambios directamente en tu repositorio de GitHub (cesar385/CV), así que se ven en el CV público. Para eso necesita una <b>clave de acceso de GitHub</b> que solo vos tenés.</p>
+        <b style="font-size:14px;color:var(--mag-osc)">Cómo crear la clave (una sola vez):</b>
+        <ol>
+            <li>Entrá a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+            <li>Nombre: <i>Panel CV</i>. En <b>Expiration</b> elegí el tiempo que quieras.</li>
+            <li>En <b>Repository access</b> elegí <i>Only select repositories</i> → <b>cesar385/CV</b>.</li>
+            <li>En <b>Permissions → Repository permissions → Contents</b> elegí <b>Read and write</b>.</li>
+            <li>Tocá <b>Generate token</b>, copiala y pegala acá abajo.</li>
+        </ol>
+        <div class="campo">
+            <label for="token">Clave de GitHub</label>
+            <input type="password" id="token" placeholder="github_pat_…" autocomplete="off">
+        </div>
+        <label class="check"><input type="checkbox" id="recordar" checked> Recordarla en esta computadora</label>
+        <button class="btn btn--prim" id="btnEntrar"><i class="bx bx-log-in"></i> Entrar</button>
+        <div class="msg" id="msgAcceso"></div>
+    </section>
+
+    <!-- ============ PANEL ============ -->
+    <section class="grid oculto" id="vistaPanel">
+        <div>
+            <div class="tabs" id="tabs"></div>
+            <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+                    <h2 id="tituloLista"></h2>
+                    <button class="btn btn--prim btn--chico" id="btnAgregar"><i class="bx bx-plus"></i> Agregar</button>
+                </div>
+                <p class="ayuda" id="ayudaLista"></p>
+                <div id="lista"></div>
+            </div>
+        </div>
+
+        <aside class="lateral">
+            <div class="card">
+                <h2>Habilidades</h2>
+                <p class="ayuda">Así quedan las barras con tus cambios.</p>
+                <div id="previa"></div>
+            </div>
+            <div class="card">
+                <h2>Publicar</h2>
+                <p class="ayuda">Los cambios no se ven en el CV hasta que publiques. Tarda 1 o 2 minutos en actualizarse.</p>
+                <button class="btn btn--prim" id="btnPublicar" disabled style="width:100%;justify-content:center"><i class="bx bx-cloud-upload"></i> Publicar cambios</button>
+                <button class="btn btn--sec btn--chico" id="btnDescartar" disabled style="width:100%;justify-content:center;margin-top:8px"><i class="bx bx-undo"></i> Descartar cambios</button>
+                <div class="cambios" id="cambios">Sin cambios.</div>
+                <div class="msg" id="msgPublicar"></div>
+            </div>
+        </aside>
+    </section>
+</main>
+
+<!-- ============ FORMULARIO ============ -->
+<div class="modal" id="modal">
+    <div class="modal__caja">
+        <h3 id="modalTitulo"></h3>
+        <form id="form"></form>
+        <div class="modal__pie">
+            <button class="btn btn--sec" type="button" id="btnCancelar">Cancelar</button>
+            <button class="btn btn--prim" type="button" id="btnGuardar"><i class="bx bx-check"></i> Guardar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* =====================================================================
+   Panel del CV: lee datos.js del repositorio, lo edita y lo vuelve a
+   guardar con la API de GitHub. No guarda la clave en ningún archivo:
+   solo (si lo elegís) en el navegador de esta computadora.
+   ===================================================================== */
+const REPO = "cesar385/CV";
+const ARCHIVO = "datos.js";
+const API = `https://api.github.com/repos/${REPO}/contents/${ARCHIVO}`;
+const $ = id => document.getElementById(id);
+
+let token = "";
+let sha = "";
+let original = null;   // datos tal como están publicados
+let datos = null;      // datos con tus cambios
+let seccion = "FORMACION";
+let editando = null;   // índice que se edita (null = nuevo)
+
+const SECCIONES = {
+    FORMACION:   { nombre: "Formación",   ayuda: "Títulos, carreras y cursos. Si es un título obtenido, poné el año de egreso para que aparezca en Capacidades." },
+    EXPERIENCIA: { nombre: "Experiencia", ayuda: "Trabajos y actividades. Los puntos que le des suman a tus habilidades." },
+    PROYECTOS:   { nombre: "Proyectos",   ayuda: "Sistemas y páginas que hiciste. Suman puntos a tus habilidades." },
+    HABILIDADES: { nombre: "Habilidades", ayuda: "Las barras del CV. Cada curso, trabajo o proyecto les suma puntos (máximo 100%)." }
+};
+
+/* ---------- utilidades ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const b64aTexto = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, "")), c => c.charCodeAt(0)));
+const textoAb64 = t => { const by = new TextEncoder().encode(t); let s = ""; by.forEach(x => s += String.fromCharCode(x)); return btoa(s); };
+const copia = o => JSON.parse(JSON.stringify(o));
+
+function mensaje(id, texto, tipo) {
+    const el = $(id); el.textContent = texto; el.className = "msg" + (tipo ? " msg--" + tipo : "");
+}
+
+async function gh(url, opciones = {}) {
+    const r = await fetch(url, {
+        ...opciones,
+        headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", ...(opciones.headers || {}) }
+    });
+    if (!r.ok) {
+        let det = ""; try { det = (await r.json()).message; } catch (e) {}
+        const err = new Error(det || ("Error " + r.status)); err.status = r.status; throw err;
+    }
+    return r.json();
+}
+
+/* ---------- leer y escribir datos.js ---------- */
+function leerDatos(codigo) {
+    // datos.js es tu propio archivo: se ejecuta aparte para obtener las listas
+    return new Function(codigo + "\n;return { HABILIDADES, FORMACION, EXPERIENCIA, PROYECTOS };")();
+}
+
+function aJS(valor, nivel) {
+    const sp = "    ".repeat(nivel), sp2 = "    ".repeat(nivel + 1);
+    if (Array.isArray(valor)) {
+        if (!valor.length) return "[]";
+        if (valor.every(v => typeof v !== "object")) return "[\n" + valor.map(v => sp2 + aJS(v, nivel + 1)).join(",\n") + "\n" + sp + "]";
+        return "[\n" + valor.map(v => sp2 + aJS(v, nivel + 1)).join(",\n") + "\n" + sp + "]";
+    }
+    if (valor && typeof valor === "object") {
+        const claves = Object.keys(valor).filter(k => valor[k] !== undefined);
+        if (!claves.length) return "{}";
+        if (claves.every(k => typeof valor[k] !== "object") && claves.length <= 6 && nivel >= 2)
+            return "{ " + claves.map(k => k + ": " + aJS(valor[k], nivel + 1)).join(", ") + " }";
+        return "{\n" + claves.map(k => sp2 + k + ": " + aJS(valor[k], nivel + 1)).join(",\n") + "\n" + sp + "}";
+    }
+    return JSON.stringify(valor);
+}
+
+function escribirDatos(d) {
+    const cab = `/* =====================================================================
+   DATOS DEL CV  —  Se edita desde el panel: cesar385.github.io/CV/admin.html
+   (también se puede editar a mano).
+
+   Las barras de "Habilidades" se calculan solas sumando los puntos
+   que aporta cada curso, título, trabajo o proyecto (máximo 100%).
+   Las tablas de Formación y Experiencia también se arman solas con
+   esta misma lista.
+
+   - suma: puntos que le da a cada habilidad (usá los "id" de HABILIDADES).
+   - egreso: "año" → el título aparece en las tarjetas de "Capacidades".
+   - capacidades: lista de capacidades del perfil de egresado.
+   - enCurso: true → cuenta la mitad de los puntos hasta que lo termines.
+   ===================================================================== */
+`;
+    const habs = "[\n" + d.HABILIDADES.map(h => `    { id: ${JSON.stringify(h.id)}, nombre: ${JSON.stringify(h.nombre)} }`).join(",\n") + "\n]";
+    return cab + "\nconst HABILIDADES = " + habs + ";\n\n" +
+        "/* ---------- Formación (títulos, carreras y cursos) ---------- */\nconst FORMACION = " + aJS(d.FORMACION, 0) + ";\n\n" +
+        "/* ---------- Experiencia laboral ---------- */\nconst EXPERIENCIA = " + aJS(d.EXPERIENCIA, 0) + ";\n\n" +
+        "/* ---------- Proyectos (también suman a las habilidades) ---------- */\nconst PROYECTOS = " + aJS(d.PROYECTOS, 0) + ";\n";
+}
+
+/* ---------- cálculo de habilidades (igual que en el CV) ---------- */
+function niveles(d) {
+    const fuentes = [...d.FORMACION, ...d.EXPERIENCIA, ...d.PROYECTOS];
+    const r = {};
+    d.HABILIDADES.forEach(h => {
+        let t = 0;
+        fuentes.forEach(f => { const p = (f.suma && f.suma[h.id]) || 0; if (p > 0) t += f.enCurso ? p / 2 : p; });
+        r[h.id] = Math.min(100, Math.round(t));
+    });
+    return r;
+}
+
+/* ---------- acceso ---------- */
+async function entrar(t, recordar) {
+    token = t.trim();
+    if (!token) { mensaje("msgAcceso", "Pegá tu clave de GitHub.", "error"); return; }
+    $("btnEntrar").disabled = true; mensaje("msgAcceso", "Conectando…");
+    try {
+        const r = await gh(API + "?ref=main&t=" + Date.now());
+        sha = r.sha;
+        original = leerDatos(b64aTexto(r.content));
+        datos = copia(original);
+        try { recordar ? localStorage.setItem("cvToken", token) : localStorage.removeItem("cvToken"); } catch (e) {}
+        $("vistaAcceso").classList.add("oculto");
+        $("vistaPanel").classList.remove("oculto");
+        $("btnSalir").classList.remove("oculto");
+        $("estado").textContent = "Conectado a " + REPO;
+        dibujar();
+    } catch (e) {
+        token = "";
+        const txt = e.status === 401 ? "La clave no es válida o venció." :
+                    e.status === 404 ? "La clave no tiene acceso al repositorio cesar385/CV." :
+                    "No se pudo conectar: " + e.message;
+        mensaje("msgAcceso", txt, "error");
+    } finally { $("btnEntrar").disabled = false; }
+}
+
+$("btnEntrar").onclick = () => entrar($("token").value, $("recordar").checked);
+$("token").addEventListener("keydown", e => { if (e.key === "Enter") $("btnEntrar").click(); });
+$("btnSalir").onclick = () => {
+    if (hayCambios() && !confirm("Tenés cambios sin publicar. ¿Salir igual?")) return;
+    try { localStorage.removeItem("cvToken"); } catch (e) {}
+    location.reload();
+};
+try { const t = localStorage.getItem("cvToken"); if (t) { $("token").value = t; entrar(t, true); } } catch (e) {}
+
+/* ---------- dibujo ---------- */
+function hayCambios() { return datos && JSON.stringify(datos) !== JSON.stringify(original); }
+
+function dibujar() {
+    // pestañas
+    $("tabs").innerHTML = Object.entries(SECCIONES).map(([k, s]) =>
+        `<button class="tab ${k === seccion ? "activa" : ""}" data-s="${k}">${s.nombre} <span>(${datos[k].length})</span></button>`).join("");
+    $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { seccion = b.dataset.s; dibujar(); });
+
+    $("tituloLista").textContent = SECCIONES[seccion].nombre;
+    $("ayudaLista").textContent = SECCIONES[seccion].ayuda;
+
+    const lista = datos[seccion];
+    const nombreHab = id => (datos.HABILIDADES.find(h => h.id === id) || {}).nombre || id;
+    $("lista").innerHTML = lista.length ? lista.map((it, i) => {
+        let titulo, sub = "", chips = "";
+        if (seccion === "HABILIDADES") {
+            titulo = it.nombre; sub = "id: " + it.id;
+        } else {
+            titulo = it.titulo;
+            sub = [it.anio, it.lugar, it.url].filter(Boolean).map(esc).join(" · ");
+            if (it.egreso) chips += `<span class="chip chip--verde">Egresado ${esc(it.egreso)}</span>`;
+            if (it.enCurso) chips += `<span class="chip">En curso</span>`;
+            if (it.capacidades && it.capacidades.length) chips += `<span class="chip">${it.capacidades.length} capacidades</span>`;
+            Object.entries(it.suma || {}).filter(([, v]) => v > 0).forEach(([k, v]) => chips += `<span class="chip">+${v} ${esc(nombreHab(k))}</span>`);
+        }
+        return `<div class="item">
+            <div class="item__txt">
+                <div class="item__titulo">${esc(titulo)}</div>
+                <div class="item__sub">${sub}</div>
+                <div class="item__chips">${chips}</div>
+            </div>
+            <div class="item__btns">
+                <button class="btn btn--sec btn--chico" data-a="subir" data-i="${i}" title="Subir" ${i === 0 ? "disabled" : ""}><i class="bx bx-up-arrow-alt"></i></button>
+                <button class="btn btn--sec btn--chico" data-a="bajar" data-i="${i}" title="Bajar" ${i === lista.length - 1 ? "disabled" : ""}><i class="bx bx-down-arrow-alt"></i></button>
+                <button class="btn btn--sec btn--chico" data-a="editar" data-i="${i}"><i class="bx bx-edit"></i> Editar</button>
+                <button class="btn btn--peligro btn--chico" data-a="borrar" data-i="${i}" title="Borrar"><i class="bx bx-trash"></i></button>
+            </div>
+        </div>`;
+    }).join("") : `<p class="ayuda">Todavía no hay nada acá.</p>`;
+
+    $("lista").querySelectorAll("button[data-a]").forEach(b => b.onclick = () => accion(b.dataset.a, +b.dataset.i));
+
+    // vista previa de habilidades
+    const antes = niveles(original), ahora = niveles(datos);
+    $("previa").innerHTML = datos.HABILIDADES.map(h => {
+        const d = (ahora[h.id] ?? 0) - (antes[h.id] ?? 0);
+        const delta = d ? `<span class="hab__delta ${d > 0 ? "mas" : "menos"}">${d > 0 ? "+" : ""}${d}</span>` : "";
+        return `<div class="hab"><div class="hab__top"><span>${esc(h.nombre)}${delta}</span><b>${ahora[h.id]}%</b></div>
+                <div class="hab__riel"><div class="hab__fill" style="width:${ahora[h.id]}%"></div></div></div>`;
+    }).join("");
+
+    // estado de publicación
+    const cambia = hayCambios();
+    $("btnPublicar").disabled = !cambia;
+    $("btnDescartar").disabled = !cambia;
+    $("cambios").textContent = cambia ? "Tenés cambios sin publicar." : "Sin cambios.";
+}
+
+function accion(a, i) {
+    const lista = datos[seccion];
+    if (a === "subir" && i > 0) [lista[i - 1], lista[i]] = [lista[i], lista[i - 1]];
+    if (a === "bajar" && i < lista.length - 1) [lista[i + 1], lista[i]] = [lista[i], lista[i + 1]];
+    if (a === "borrar") {
+        const nom = lista[i].titulo || lista[i].nombre;
+        if (seccion === "HABILIDADES") {
+            if (!confirm(`¿Borrar la habilidad "${nom}"? Los puntos que le daban los cursos dejan de contar.`)) return;
+            const id = lista[i].id;
+            [...datos.FORMACION, ...datos.EXPERIENCIA, ...datos.PROYECTOS].forEach(f => { if (f.suma) delete f.suma[id]; });
+        } else if (!confirm(`¿Borrar "${nom}"?`)) return;
+        lista.splice(i, 1);
+    }
+    if (a === "editar") return abrirForm(i);
+    dibujar();
+}
+
+/* ---------- formulario ---------- */
+function abrirForm(i) {
+    editando = (i === undefined || i === null) ? null : i;
+    const it = editando === null ? {} : datos[seccion][editando];
+    const nombre = SECCIONES[seccion].nombre;
+    $("modalTitulo").textContent = (editando === null ? "Agregar a " : "Editar en ") + nombre;
+
+    let html = "";
+    if (seccion === "HABILIDADES") {
+        html = `<div class="campo"><label>Nombre de la habilidad</label><input name="nombre" value="${esc(it.nombre)}" placeholder="Ej: Diseño gráfico"></div>`;
+    } else {
+        html += `<div class="campo"><label>Título / nombre</label><input name="titulo" value="${esc(it.titulo)}" placeholder="Ej: Curso de Excel avanzado"></div>`;
+        if (seccion !== "PROYECTOS") {
+            html += `<div class="fila2">
+                <div class="campo"><label>Año o período</label><input name="anio" value="${esc(it.anio)}" placeholder="Ej: 2026, 2024 – 2026, En curso"></div>
+                ${seccion === "FORMACION" ? `<div class="campo"><label>Institución</label><input name="lugar" value="${esc(it.lugar)}" placeholder="Ej: UNER"></div>` : "<div></div>"}
+            </div>`;
+        }
+        if (seccion === "PROYECTOS") {
+            html += `<div class="campo"><label>Descripción</label><input name="descripcion" value="${esc(it.descripcion)}"></div>
+                     <div class="campo"><label>Dirección web</label><input name="url" value="${esc(it.url)}" placeholder="https://…"></div>`;
+        }
+        if (seccion === "FORMACION") {
+            html += `<label class="check"><input type="checkbox" name="enCurso" ${it.enCurso ? "checked" : ""}> En curso (suma la mitad de los puntos hasta que lo termines)</label>
+                <div class="fila2">
+                    <div class="campo"><label>Año de egreso (si ya lo obtuviste)</label><input name="egreso" value="${esc(it.egreso)}" placeholder="Ej: 2026 — aparece en Capacidades"></div><div></div>
+                </div>
+                <div class="campo"><label>Capacidades del perfil de egresado (una por renglón)</label>
+                <textarea name="capacidades" placeholder="Ej: Liquidación de sueldos&#10;Gestión de stock">${esc((it.capacidades || []).join("\n"))}</textarea></div>`;
+        }
+        html += `<div class="campo"><label>Puntos que suma a cada habilidad (0 a 100)</label></div><div class="puntos">` +
+            datos.HABILIDADES.map(h => `<div><label>${esc(h.nombre)}</label><input type="number" min="0" max="100" step="1" name="p_${esc(h.id)}" value="${(it.suma && it.suma[h.id]) || 0}"></div>`).join("") +
+            `</div>`;
+    }
+    $("form").innerHTML = html;
+    $("modal").classList.add("abierto");
+    const primero = $("form").querySelector("input"); if (primero) primero.focus();
+}
+
+$("btnAgregar").onclick = () => abrirForm(null);
+$("btnCancelar").onclick = () => $("modal").classList.remove("abierto");
+$("modal").addEventListener("click", e => { if (e.target === $("modal")) $("modal").classList.remove("abierto"); });
+
+$("btnGuardar").onclick = () => {
+    const f = $("form"); const v = n => (f.elements[n] ? f.elements[n].value.trim() : "");
+    const lista = datos[seccion];
+    const previo = editando === null ? {} : lista[editando];
+    let it;
+    if (seccion === "HABILIDADES") {
+        const nombre = v("nombre"); if (!nombre) return alert("Poné el nombre de la habilidad.");
+        let id = previo.id;
+        if (!id) {
+            id = nombre.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "").slice(0, 12) || "hab";
+            let base = id, n = 2; while (datos.HABILIDADES.some(h => h.id === id)) id = base + n++;
+        }
+        it = { id, nombre };
+    } else {
+        const titulo = v("titulo"); if (!titulo) return alert("Poné el título.");
+        it = { ...previo };
+        it.titulo = titulo;
+        if (seccion !== "PROYECTOS") it.anio = v("anio") || undefined;
+        if (seccion === "FORMACION") {
+            it.lugar = v("lugar");
+            it.egreso = v("egreso") || undefined;
+            it.enCurso = f.elements.enCurso.checked || undefined;
+            const caps = v("capacidades").split("\n").map(s => s.trim()).filter(Boolean);
+            it.capacidades = caps.length ? caps : undefined;
+        }
+        if (seccion === "PROYECTOS") { it.descripcion = v("descripcion"); it.url = v("url"); }
+        const suma = {};
+        datos.HABILIDADES.forEach(h => { const p = Math.max(0, Math.min(100, Math.round(+v("p_" + h.id) || 0))); if (p) suma[h.id] = p; });
+        it.suma = suma;
+        // orden prolijo de las claves
+        const orden = ["anio", "titulo", "egreso", "lugar", "descripcion", "url", "enCurso", "capacidades", "suma"];
+        const ord = {}; orden.forEach(k => { if (it[k] !== undefined && it[k] !== "") ord[k] = it[k]; });
+        Object.keys(it).forEach(k => { if (!(k in ord) && it[k] !== undefined) ord[k] = it[k]; });
+        if (seccion === "FORMACION" && ord.lugar === undefined) ord.lugar = "";
+        it = ord;
+    }
+    if (editando === null) lista.unshift(it); else lista[editando] = it;
+    $("modal").classList.remove("abierto");
+    dibujar();
+};
+
+/* ---------- publicar ---------- */
+$("btnDescartar").onclick = () => { if (confirm("¿Descartar todos los cambios sin publicar?")) { datos = copia(original); dibujar(); } };
+
+$("btnPublicar").onclick = async () => {
+    const codigo = escribirDatos(datos);
+    try { leerDatos(codigo); } catch (e) { return mensaje("msgPublicar", "Error al armar el archivo: " + e.message, "error"); }
+    $("btnPublicar").disabled = true; mensaje("msgPublicar", "Publicando…");
+    try {
+        const r = await gh(API, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: "Actualiza el CV desde el panel", content: textoAb64(codigo), sha, branch: "main" })
+        });
+        sha = r.content.sha;
+        original = copia(datos);
+        mensaje("msgPublicar", "¡Publicado! En 1 o 2 minutos se ve en tu CV (recargá con Ctrl+Shift+R).", "ok");
+        dibujar();
+    } catch (e) {
+        const txt = e.status === 409 ? "El archivo cambió en GitHub mientras editabas. Recargá el panel y volvé a hacer el cambio." :
+                    e.status === 403 || e.status === 404 ? "La clave no tiene permiso de escritura (Contents: Read and write)." :
+                    "No se pudo publicar: " + e.message;
+        mensaje("msgPublicar", txt, "error");
+        $("btnPublicar").disabled = false;
+    }
+};
+
+window.addEventListener("beforeunload", e => { if (hayCambios()) { e.preventDefault(); e.returnValue = ""; } });
+</script>
+</body>
+</html>
