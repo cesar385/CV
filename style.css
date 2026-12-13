@@ -1379,3 +1379,60 @@ a:focus-visible {
         font-size: 13px;
     }
 }
+
+/*============ Capacidades: tarjetas desplegables (mismo estilo que Habilidades) ============*/
+.capacidades .section__resumen {
+    margin: 0 0 12px;
+}
+
+.caps-grid {
+    margin-bottom: 10px;
+}
+
+.caps-grid .skill {
+    min-height: 0;
+    justify-content: flex-start;
+}
+
+.caps-grid .skill__txt h5 {
+    text-transform: none;
+    font-size: .85rem;
+    line-height: 1.3;
+}
+
+.cap__lugar {
+    font-size: .7rem;
+    color: var(--color-contraste-media);
+    margin-top: 2px;
+}
+
+.caps-grid .skill__fuentes b .bx {
+    color: var(--color-principal);
+    font-size: 1rem;
+}
+
+@media screen and (min-width: 764px) {
+    .caps-grid .skill__txt h5 {
+        font-size: .95rem;
+    }
+
+    .cap__lugar {
+        font-size: .8rem;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .caps-grid {
+        gap: 18px;
+        margin-bottom: 20px;
+    }
+
+    .caps-grid .skill {
+        min-height: 0;
+        padding: 1.1rem 1.3rem;
+    }
+
+    .caps-grid .skill__txt {
+        margin-bottom: .3rem;
+    }
+}
