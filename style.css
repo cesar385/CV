@@ -1447,3 +1447,9 @@ a:focus-visible {
 .caps-grid .skill.abierta {
     grid-column: auto;
 }
+
+/*============ Un solo scroll: al abrir "Sobre mí" se bloquea el de la portada ============*/
+html:has(.page2.entrar),
+html:has(.page2.entrar) body {
+    overflow: hidden;
+}
