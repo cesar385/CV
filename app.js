@@ -213,3 +213,29 @@ if (rrss && rrssTxt) {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); alternar(); }
     });
 }
+
+// ============ Demo Reel: se reproduce en una ventana sobre la página ============
+const btnReel = document.getElementById("verProyectos");
+if (btnReel) {
+    btnReel.addEventListener("click", e => {
+        e.preventDefault();
+        const modal = document.createElement("div");
+        modal.className = "reel";
+        modal.innerHTML = `
+            <div class="reel__caja" role="dialog" aria-label="Demo Reel">
+                <button class="reel__cerrar" type="button" aria-label="Cerrar video"><i class="bx bx-x"></i></button>
+                <video src="demo-reel.mp4" poster="demo-reel.jpg" controls autoplay playsinline></video>
+            </div>`;
+        document.body.appendChild(modal);
+        requestAnimationFrame(() => modal.classList.add("reel--visible"));
+        const cerrar = () => {
+            const v = modal.querySelector("video"); if (v) v.pause();
+            modal.classList.remove("reel--visible");
+            setTimeout(() => modal.remove(), 300);
+            document.removeEventListener("keydown", porTecla);
+        };
+        const porTecla = ev => { if (ev.key === "Escape") cerrar(); };
+        modal.addEventListener("click", ev => { if (ev.target === modal || ev.target.closest(".reel__cerrar")) cerrar(); });
+        document.addEventListener("keydown", porTecla);
+    });
+}
