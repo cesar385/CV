@@ -213,8 +213,21 @@
 </main>
 
 <!-- Conexión del JavaScript -->
-<script src="datos.js"></script>
-<script src="app.js"></script>
+<!-- datos.js y app.js se piden siempre frescos: así lo que publicás
+     desde el panel se ve apenas GitHub lo actualiza (sin esperar la caché) -->
+<script>
+(function () {
+    var v = Date.now();
+    var d = document.createElement("script");
+    d.src = "datos.js?v=" + v;
+    d.onload = function () {
+        var a = document.createElement("script");
+        a.src = "app.js?v=" + v;
+        document.body.appendChild(a);
+    };
+    document.body.appendChild(d);
+})();
+</script>
 
 </body>
 </html>
