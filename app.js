@@ -105,14 +105,16 @@ document.getElementById("tablaExperiencia").innerHTML = filas(EXPERIENCIA);
 // ============ Capacidades: tarjetas desplegables como las de Habilidades ============
 const contCaps = document.getElementById("gridCapacidades");
 if (contCaps) {
-    contCaps.innerHTML = FORMACION.filter(f => f.capacidades && f.capacidades.length).map(f => `
+    contCaps.innerHTML = FORMACION.filter(f => f.egreso && f.capacidades && f.capacidades.length)
+        .sort((a, b) => a.egreso.localeCompare(b.egreso))
+        .map(f => `
         <button class="skill" type="button" aria-expanded="false">
             <div class="skill__txt">
                 <h5>${txt(f.titulo)}</h5>
             </div>
             ${f.lugar ? `<p class="cap__lugar">${txt(f.lugar)}</p>` : ""}
             <div class="skill__meta">
-                <small class="skill__nivel">${txt(f.anio)}</small>
+                <small class="skill__nivel">Egresado · ${txt(f.egreso)}</small>
                 <small>${f.capacidades.length} capacidades <i class="bx bx-chevron-down"></i></small>
             </div>
             <ul class="skill__fuentes">
