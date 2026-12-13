@@ -130,7 +130,7 @@ const FORMACION = [
             "Evaluación multidimensional de aprendizajes y enseñanza",
             "Implementar los diseños curriculares de secundaria"
         ],
-        lugar: "",
+        lugar: "Instituto Superior de Formación Docente \"Dr. Luis Arienti\"",
         suma: { doc: 45, datos: 15 }
     }
 ];
