@@ -183,3 +183,33 @@ document.addEventListener("keydown", e => {
 });
 
 document.getElementById("anio").textContent = new Date().getFullYear();
+
+// ============ Barra "Contactame": se puede comprimir y desplegar ============
+const rrss = document.querySelector(".rrss");
+const rrssTxt = document.querySelector(".rrss__txt");
+if (rrss && rrssTxt) {
+    rrssTxt.setAttribute("role", "button");
+    rrssTxt.setAttribute("tabindex", "0");
+    rrssTxt.title = "Mostrar u ocultar los contactos";
+    rrssTxt.insertAdjacentHTML("beforeend", '<i class="bx bx-chevron-right rrss__flecha" aria-hidden="true"></i>');
+
+    const aplicar = cerrada => {
+        rrss.classList.toggle("rrss--cerrada", cerrada);
+        rrssTxt.setAttribute("aria-expanded", String(!cerrada));
+    };
+
+    let guardado = false;
+    try { guardado = localStorage.getItem("rrssCerrada") === "1"; } catch (e) {}
+    aplicar(guardado);
+
+    const alternar = () => {
+        const cerrada = !rrss.classList.contains("rrss--cerrada");
+        aplicar(cerrada);
+        try { localStorage.setItem("rrssCerrada", cerrada ? "1" : "0"); } catch (e) {}
+    };
+
+    rrssTxt.addEventListener("click", alternar);
+    rrssTxt.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); alternar(); }
+    });
+}
