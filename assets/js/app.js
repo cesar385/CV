@@ -1,0 +1,155 @@
+/* =====================================================================
+   Los datos están en datos.js — acá no hace falta tocar nada.
+   ===================================================================== */
+
+// ============ 1. Calcular el nivel de cada habilidad ============
+const FUENTES = [
+    ...FORMACION.map(f => ({ ...f, tipo: "Formación" })),
+    ...EXPERIENCIA.map(e => ({ ...e, tipo: "Experiencia" })),
+    ...PROYECTOS.map(p => ({ ...p, tipo: "Proyecto" }))
+];
+
+function calcular(idHabilidad) {
+    let total = 0;
+    const aportes = [];
+    FUENTES.forEach(f => {
+        const puntos = (f.suma && f.suma[idHabilidad]) || 0;
+        if (puntos > 0) {
+            const valor = f.enCurso ? puntos / 2 : puntos; // en curso cuenta la mitad
+            total += valor;
+            aportes.push({ titulo: f.titulo, tipo: f.tipo, valor, enCurso: !!f.enCurso });
+        }
+    });
+    aportes.sort((a, b) => b.valor - a.valor);
+    return { nivel: Math.min(100, Math.round(total)), aportes };
+}
+
+function etiqueta(nivel) {
+    if (nivel >= 90) return "Experto";
+    if (nivel >= 70) return "Avanzado";
+    if (nivel >= 40) return "Intermedio";
+    return "Básico";
+}
+
+// Escapa texto para insertarlo seguro en el HTML
+function txt(s) {
+    return String(s ?? "").replace(/[&<>"']/g, c =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// ============ 2. Dibujar las barras ============
+const contSkills = document.getElementById("skills");
+
+const habilidades = HABILIDADES
+    .map(h => ({ ...h, ...calcular(h.id) }))
+    .sort((a, b) => b.nivel - a.nivel); // la más alta primero
+
+contSkills.innerHTML = habilidades.map(h => `
+    <button class="skill" type="button" style="--nivel:${h.nivel}%" aria-expanded="false">
+        <div class="skill__txt">
+            <h5>${txt(h.nombre)}</h5>
+            <span class="skill__pct" data-nivel="${h.nivel}">0%</span>
+        </div>
+        <div class="skill__loader--ex">
+            <div class="skill__loader--int"></div>
+        </div>
+        <div class="skill__meta">
+            <small class="skill__nivel">${etiqueta(h.nivel)}</small>
+            <small>${h.aportes.length} ${h.aportes.length === 1 ? "fuente" : "fuentes"} <i class="bx bx-chevron-down"></i></small>
+        </div>
+        <ul class="skill__fuentes">
+            ${h.aportes.map(a => `
+                <li><span>${txt(a.titulo)}${a.enCurso ? " <em>(en curso)</em>" : ""}</span><b>+${a.valor}</b></li>
+            `).join("")}
+        </ul>
+    </button>
+`).join("");
+
+// Al tocar una habilidad se despliegan los cursos/proyectos que la respaldan
+contSkills.addEventListener("click", e => {
+    const card = e.target.closest(".skill");
+    if (!card) return;
+    const abierta = card.classList.toggle("abierta");
+    card.setAttribute("aria-expanded", abierta);
+});
+
+// Animación: las barras se llenan y el porcentaje cuenta de 0 al nivel
+function animarSkills() {
+    contSkills.classList.remove("cargadas");
+    void contSkills.offsetWidth; // reinicia la animación
+    contSkills.classList.add("cargadas");
+    contSkills.querySelectorAll(".skill__pct").forEach(el => {
+        const fin = +el.dataset.nivel;
+        const inicio = performance.now();
+        const dur = 1200;
+        (function paso(t) {
+            const p = Math.min(1, (t - inicio) / dur);
+            el.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3))) + "%";
+            if (p < 1) requestAnimationFrame(paso);
+        })(inicio);
+    });
+}
+
+// ============ 3. Tablas de Formación y Experiencia ============
+function filas(lista) {
+    return lista.map(i => `
+        <tr>
+            <td class="studies__year">${txt(i.anio)}</td>
+            <td>${txt(i.titulo)}${i.lugar ? ` – <span class="studies__lugar">${txt(i.lugar)}</span>` : ""}</td>
+        </tr>
+    `).join("");
+}
+document.getElementById("tablaFormacion").innerHTML = filas(FORMACION);
+document.getElementById("tablaExperiencia").innerHTML = filas(EXPERIENCIA);
+
+// ============ 4. Tarjetas de Proyectos ============
+document.getElementById("gridProyectos").innerHTML = PROYECTOS.map(p => `
+    <a class="project" href="${txt(p.url)}" target="_blank" rel="noopener">
+        <h4>${txt(p.titulo)}</h4>
+        <p>${txt(p.descripcion)}</p>
+        <span>Ver sitio <i class="bx bx-link-external"></i></span>
+    </a>
+`).join("");
+
+// Contador del resumen bajo el título "Habilidades"
+document.getElementById("resumenSkills").textContent =
+    `Calculadas a partir de ${FORMACION.length} formaciones, ${EXPERIENCIA.length} experiencias y ${PROYECTOS.length} proyectos`;
+
+// ============ 5. Navegación entre Página 1 y Página 2 ============
+const page2 = document.getElementById("page2");
+
+function abrir(destino) {
+    page2.classList.add("entrar");
+    page2.setAttribute("aria-hidden", "false");
+    if (destino) {
+        const el = document.getElementById(destino);
+        if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 450);
+    } else {
+        page2.scrollTop = 0;
+    }
+}
+
+function cerrar() {
+    const estabaAbierta = page2.classList.contains("entrar");
+    page2.classList.remove("entrar");
+    page2.setAttribute("aria-hidden", "true");
+    if (estabaAbierta) setTimeout(animarSkills, 300); // al volver, se recargan las barras
+}
+
+// El "#" de la dirección hace que funcione el botón Atrás del celular
+function segunHash() {
+    const hash = location.hash.replace("#", "");
+    if (hash === "sobre-mi") abrir();
+    else if (hash === "proyectos") abrir("proyectos");
+    else cerrar();
+}
+
+window.addEventListener("hashchange", segunHash);
+segunHash();
+animarSkills();
+
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && page2.classList.contains("entrar")) location.hash = "inicio";
+});
+
+document.getElementById("anio").textContent = new Date().getFullYear();
