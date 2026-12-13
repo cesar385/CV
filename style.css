@@ -1470,3 +1470,14 @@ html:has(.page2.entrar) body {
         object-position: 55% 30%;
     }
 }
+
+@media screen and (min-width: 1024px) {
+    /* sin espacio extra al final: la foto acompaña hasta el último pixel */
+    .page2 {
+        padding-bottom: 0;
+    }
+
+    .footer {
+        padding-bottom: 2rem;
+    }
+}
