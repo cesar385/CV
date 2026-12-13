@@ -169,7 +169,7 @@ const PROYECTOS = [
     {
         titulo: "Bingo Virtual",
         descripcion: "Bolillero de 90 bolillas y registro de cartones.",
-        url: "https://bingo-virtual.vercel.app/",
+        url: "https://cesar385.github.io/bingo-virtual/",
         suma: { web: 10, js: 10 }
     }
 ];
