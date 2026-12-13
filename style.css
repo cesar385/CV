@@ -1481,3 +1481,84 @@ html:has(.page2.entrar) body {
         padding-bottom: 2rem;
     }
 }
+
+/*============ Barra "Contactame" comprimible ============*/
+.rrss__txt {
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+}
+
+.rrss__txt:hover p,
+.rrss__txt:hover .rrss__flecha {
+    color: var(--color-principal);
+}
+
+.rrss__flecha {
+    font-size: 1.2rem;
+    color: var(--color-principal-oscuro);
+    transition: transform .35s ease;
+    transform: rotate(90deg); /* celular: flecha hacia abajo = ocultar */
+}
+
+.rrss__icons {
+    max-height: 120px;
+    overflow: hidden;
+    transition: max-height .35s ease, padding .35s ease, opacity .3s ease;
+}
+
+/* Cerrada (celular y tablet): solo queda la pestaña */
+.rrss--cerrada .rrss__icons {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.rrss--cerrada .rrss__txt {
+    border-radius: 1.2rem;
+}
+
+.rrss--cerrada .rrss__flecha {
+    transform: rotate(-90deg);
+}
+
+.rrss.rrss--cerrada {
+    box-shadow: 0 4px 14px hsla(var(--contraste), 60%, 10%, .2);
+}
+
+/* Escritorio: los íconos se esconden hacia la derecha */
+@media screen and (min-width: 1024px) {
+    .rrss__icons {
+        max-height: none;
+        max-width: 120px;
+        transition: max-width .35s ease, padding .35s ease, opacity .3s ease;
+    }
+
+    .rrss--cerrada .rrss__icons {
+        max-height: none;
+        max-width: 0;
+        padding-left: 0;
+        padding-right: 0;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    .rrss--cerrada .rrss__txt {
+        border-radius: 0 1.5rem 1.5rem 0; /* rotado: queda redondeado a la izquierda */
+    }
+
+    /* la pestaña está rotada: así la flecha apunta a la derecha (ocultar) */
+    .rrss__flecha {
+        transform: rotate(180deg);
+    }
+
+    /* cerrada: la flecha apunta a la izquierda (mostrar) */
+    .rrss--cerrada .rrss__flecha {
+        transform: rotate(0deg);
+    }
+}
