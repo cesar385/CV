@@ -1436,3 +1436,14 @@ a:focus-visible {
         margin-bottom: .3rem;
     }
 }
+
+/*============ Capacidades: tarjetas una debajo de otra ============*/
+.caps-grid {
+    grid-template-columns: 1fr;
+    grid-auto-flow: row; /* mantiene el orden aunque se abra una */
+    gap: 12px;
+}
+
+.caps-grid .skill.abierta {
+    grid-column: auto;
+}
