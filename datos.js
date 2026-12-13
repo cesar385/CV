@@ -26,19 +26,19 @@ const HABILIDADES = [
 /* ---------- Formación (títulos, carreras y cursos) ---------- */
 const FORMACION = [
     {
-        anio: "En curso",
-        titulo: "Tec. Univ. en Organización de Empresas Agropecuarias (TUOEA)",
-        lugar: "Facultad de Ciencias Agropecuarias, UNER",
-        enCurso: true,
+        anio: "2014 – 2019",
+        titulo: "Profesor de Educación Secundaria en Matemática",
+        egreso: "2019",
         capacidades: [
-            "Relevar, sistematizar y analizar información de la empresa agropecuaria",
-            "Colaborar en planes estratégicos de empresas agropecuarias",
-            "Gestión sustentable de producción, comercialización y valor agregado",
-            "Aplicación de normativa y control de calidad agroindustrial",
-            "Responsabilidad social y desarrollo rural",
-            "Gestión de recursos humanos en la empresa agropecuaria"
+            "Planificar y dictar clases de Matemática según el diseño curricular",
+            "Diseñar materiales didácticos y recursos digitales (TIC)",
+            "Evaluar aprendizajes con criterios e instrumentos de evaluación",
+            "Adaptar la enseñanza a la diversidad y la educación inclusiva",
+            "Comunicar contenidos complejos con claridad: resolución de problemas y estadística",
+            "Trabajar en equipo con docentes, directivos y familias"
         ],
-        suma: { datos: 10, adm: 20, rrhh: 10 }
+        lugar: "Instituto Superior de Formación Docente \"Dr. Luis Arienti\"",
+        suma: { doc: 45, datos: 15 }
     },
     {
         anio: "2026",
@@ -54,6 +54,36 @@ const FORMACION = [
         ],
         lugar: "Instituto Superior Politécnico Córdoba",
         suma: { adm: 30, info: 10, rrhh: 20 }
+    },
+    {
+        anio: "2026",
+        titulo: "Técnico Universitario en Gestión e Innovación Pública",
+        egreso: "2026",
+        lugar: "Facultad de Trabajo Social, UNER",
+        capacidades: [
+            "Liderar procesos de cambio organizacional y gestión del cambio",
+            "Gestionar proyectos de innovación y transformación digital",
+            "Mejorar la gestión del talento humano (RR.HH.)",
+            "Diseñar, implementar y evaluar políticas y programas públicos",
+            "Evaluar e incorporar nuevas tecnologías en organizaciones",
+            "Articular actores públicos, privados y de la sociedad civil"
+        ],
+        suma: { datos: 10, adm: 15, rrhh: 15 }
+    },
+    {
+        anio: "En curso",
+        titulo: "Tec. Univ. en Organización de Empresas Agropecuarias (TUOEA)",
+        lugar: "Facultad de Ciencias Agropecuarias, UNER",
+        enCurso: true,
+        capacidades: [
+            "Relevar, sistematizar y analizar información de la empresa agropecuaria",
+            "Colaborar en planes estratégicos de empresas agropecuarias",
+            "Gestión sustentable de producción, comercialización y valor agregado",
+            "Aplicación de normativa y control de calidad agroindustrial",
+            "Responsabilidad social y desarrollo rural",
+            "Gestión de recursos humanos en la empresa agropecuaria"
+        ],
+        suma: { datos: 10, adm: 20, rrhh: 10 }
     },
     {
         anio: "2026",
@@ -80,21 +110,6 @@ const FORMACION = [
         suma: { doc: 25 }
     },
     {
-        anio: "2026",
-        titulo: "Técnico Universitario en Gestión e Innovación Pública",
-        egreso: "2026",
-        lugar: "Facultad de Trabajo Social, UNER",
-        capacidades: [
-            "Liderar procesos de cambio organizacional y gestión del cambio",
-            "Gestionar proyectos de innovación y transformación digital",
-            "Mejorar la gestión del talento humano (RR.HH.)",
-            "Diseñar, implementar y evaluar políticas y programas públicos",
-            "Evaluar e incorporar nuevas tecnologías en organizaciones",
-            "Articular actores públicos, privados y de la sociedad civil"
-        ],
-        suma: { datos: 10, adm: 15, rrhh: 15 }
-    },
-    {
         anio: "2020 – En curso",
         titulo: "Profesorado de Ed. Secundaria en Biología",
         capacidades: [
@@ -114,21 +129,6 @@ const FORMACION = [
         titulo: "Soporte IT · Data Analyst · Data Science · Big Data · Power BI · Python · ITIL 4",
         lugar: "Cursos de formación",
         suma: { datos: 45, info: 15, js: 10 }
-    },
-    {
-        anio: "2014 – 2019",
-        titulo: "Profesor de Educación Secundaria en Matemática",
-        egreso: "2019",
-        capacidades: [
-            "Planificar y dictar clases de Matemática según el diseño curricular",
-            "Diseñar materiales didácticos y recursos digitales (TIC)",
-            "Evaluar aprendizajes con criterios e instrumentos de evaluación",
-            "Adaptar la enseñanza a la diversidad y la educación inclusiva",
-            "Comunicar contenidos complejos con claridad: resolución de problemas y estadística",
-            "Trabajar en equipo con docentes, directivos y familias"
-        ],
-        lugar: "Instituto Superior de Formación Docente \"Dr. Luis Arienti\"",
-        suma: { doc: 45, datos: 15 }
     }
 ];
 
