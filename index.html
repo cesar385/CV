@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Julio Cesar Danderfert | CV Digital</title>
+    <meta name="description" content="CV digital de Julio Cesar Danderfert: Profesor de Matemática, Técnico en Administración y desarrollador web en Federal, Entre Ríos.">
+
+    <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, etc.) -->
+    <meta property="og:title" content="Julio Cesar Danderfert | CV Digital">
+    <meta property="og:description" content="Profesor de Matemática · Técnico en Administración · Desarrollador web">
+    <meta property="og:image" content="https://cesar385.github.io/danderfert.cesar.CV-Digital/assets/img/cesar.jpeg">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" href="assets/img/134619041.jpg">
+
+    <!-- Conexión del CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Tipografía: solo los pesos que se usan (300, 400, 600, 700) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Iconos Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ============ Contenedor general ============ -->
+<main class="container">
+
+    <!-- ============ Página 1 ============ -->
+    <div class="page1" id="page1">
+
+        <!-- Banner Cabecera -->
+        <div class="banner">
+            <div class="banner__logo">
+                <img src="assets/img/134619041.jpg" alt="Logo de Cesar Danderfert" class="banner__img">
+            </div>
+            <div class="banner__title">
+                <h1>Julio Cesar Danderfert</h1>
+                <h2>Profesor de Matemática · Desarrollador Web</h2>
+            </div>
+        </div>
+
+        <!-- Sección Habilidades y botones -->
+        <section class="section">
+
+            <div class="section__title">
+                <h3>Habilidades</h3>
+            </div>
+
+            <p class="section__resumen" id="resumenSkills"></p>
+
+            <!-- Las barras se generan solas con los datos de assets/js/datos.js -->
+            <div class="section__skills" id="skills"></div>
+
+            <!-- Botones -->
+            <div class="section__btns">
+
+                <a href="#proyectos" class="section__btns--1" id="verProyectos">
+                    <i class="bx bx-code-alt"></i>
+                    Proyectos
+                </a>
+
+                <a href="#sobre-mi" class="section__btns--2" id="sobremi">
+                    Sobre mí
+                    <i class="bx bx-chevron-right"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- ============ Página 2 ============ -->
+    <div class="page2" id="page2" aria-hidden="true">
+
+        <!-- Barra superior -->
+        <header class="header">
+            <img class="header__logo" src="assets/img/134619041.jpg" alt="Logo de Cesar Danderfert">
+            <a class="header__a" href="#inicio" id="volver">
+                <i class="header__icon bx bx-chevron-left"></i>
+                VOLVER
+            </a>
+        </header>
+
+        <!-- Fotografía -->
+        <section class="info__photo">
+            <img class="info__img" src="assets/img/cesar.jpeg" alt="Foto de Julio Cesar Danderfert">
+        </section>
+
+        <!-- Información básica -->
+        <section class="info__data">
+
+            <div class="info__nombre">
+                <h1>Julio Cesar Danderfert</h1>
+                <h2>Desarrollador Web</h2>
+            </div>
+
+            <ul class="info__ul">
+                <li class="info__li">
+                    <div class="info__icon"><i class="bx bxs-flag-alt"></i></div>
+                    <div class="info__txt">
+                        <p>País</p>
+                        <p>Argentina</p>
+                    </div>
+                </li>
+
+                <li class="info__li">
+                    <div class="info__icon"><i class="bx bxs-map"></i></div>
+                    <div class="info__txt">
+                        <p>Ciudad</p>
+                        <p>Federal, Entre Ríos</p>
+                    </div>
+                </li>
+
+                <li class="info__li">
+                    <div class="info__icon"><i class="bx bxs-envelope"></i></div>
+                    <div class="info__txt">
+                        <p>Email</p>
+                        <p><a href="mailto:cesardanderfert.95@gmail.com">cesardanderfert.95@gmail.com</a></p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Perfil profesional -->
+        <section class="profile">
+            <div class="profile__title">
+                <i class="bx bxs-user"></i>
+                <h2>Perfil profesional</h2>
+            </div>
+            <div class="profile__txt">
+                <p>Soy Profesor de Educación Secundaria en Matemática y Técnico en Administración.
+                    Desarrollo sistemas web a medida para escuelas, clubes y comercios de mi zona:
+                    gestión de socios y cobros, pedidos online, recursos humanos y herramientas para el aula.
+                    Creo que unir la educación, la administración y la informática abre muchísimos caminos
+                    para crear soluciones reales, y por eso me sigo capacitando en estas áreas.</p>
+            </div>
+        </section>
+
+        <!-- Formación -->
+        <section class="studies">
+            <div class="studies__titulo">
+                <i class="bx bxs-graduation"></i>
+                <h2>Formación</h2>
+            </div>
+
+            <div class="studies__info">
+                <table id="tablaFormacion"></table>
+            </div>
+        </section>
+
+        <!-- Experiencia -->
+        <section class="studies experience">
+            <div class="studies__titulo">
+                <i class="bx bxs-briefcase"></i>
+                <h2>Experiencia</h2>
+            </div>
+
+            <div class="studies__info">
+                <table id="tablaExperiencia"></table>
+            </div>
+        </section>
+
+        <!-- Proyectos -->
+        <section class="projects" id="proyectos">
+            <div class="studies__titulo">
+                <i class="bx bx-code-alt"></i>
+                <h2>Proyectos</h2>
+            </div>
+
+            <div class="projects__grid" id="gridProyectos"></div>
+        </section>
+
+        <footer class="footer">
+            <p>Powered by Cesar Danderfert · <span id="anio"></span></p>
+        </footer>
+    </div>
+
+    <!-- Barra social flotante -->
+    <div class="rrss">
+        <div class="rrss__txt">
+            <p><span class="bold">Contactame</span> o mirá mis trabajos</p>
+        </div>
+
+        <div class="rrss__icons">
+            <a href="https://wa.me/5493454433826" target="_blank" rel="noopener" aria-label="Escribime por WhatsApp">
+                <i class="bx bxl-whatsapp"></i>
+            </a>
+            <a href="mailto:cesardanderfert.95@gmail.com" aria-label="Enviame un email">
+                <i class="bx bx-envelope"></i>
+            </a>
+            <a href="https://github.com/cesar385" target="_blank" rel="noopener" aria-label="Mis proyectos en GitHub">
+                <i class="bx bxl-github"></i>
+            </a>
+        </div>
+    </div>
+
+</main>
+
+<!-- Conexión del JavaScript -->
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>
