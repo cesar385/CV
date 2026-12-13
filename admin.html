@@ -133,16 +133,33 @@ main { max-width: 1200px; margin: 0 auto; padding: 24px; }
     <div class="acciones">
         <span class="estado" id="estado">Sin conectar</span>
         <a class="btn btn--blanco btn--chico" href="./" target="_blank" rel="noopener"><i class="bx bx-show"></i> Ver CV</a>
+        <button class="btn btn--blanco btn--chico oculto" id="btnAcceso"><i class="bx bx-key"></i> Cambiar acceso</button>
         <button class="btn btn--blanco btn--chico oculto" id="btnSalir"><i class="bx bx-log-out"></i> Salir</button>
     </div>
 </header>
 
 <main>
-    <!-- ============ ACCESO ============ -->
-    <section class="card acceso" id="vistaAcceso">
-        <h2>Ingresar</h2>
-        <p class="ayuda">El panel guarda tus cambios directamente en tu repositorio de GitHub (cesar385/CV), así que se ven en el CV público. Para eso necesita una <b>clave de acceso de GitHub</b> que solo vos tenés.</p>
-        <b style="font-size:14px;color:var(--mag-osc)">Cómo crear la clave (una sola vez):</b>
+    <!-- ============ ACCESO: usuario y contraseña ============ -->
+    <section class="card acceso oculto" id="vistaLogin">
+        <h2><i class="bx bx-lock-alt"></i> Ingresar</h2>
+        <p class="ayuda">Solo el dueño del CV puede editarlo.</p>
+        <div class="campo"><label for="usuario">Usuario</label><input id="usuario" autocomplete="username"></div>
+        <div class="campo"><label for="clave">Contraseña</label><input type="password" id="clave" autocomplete="current-password"></div>
+        <button class="btn btn--prim" id="btnLogin"><i class="bx bx-log-in"></i> Entrar</button>
+        <div class="msg" id="msgLogin"></div>
+    </section>
+
+    <!-- ============ PRIMERA CONFIGURACIÓN (una sola vez) ============ -->
+    <section class="card acceso oculto" id="vistaConfig">
+        <h2><i class="bx bx-shield-quarter"></i> Crear tu acceso</h2>
+        <p class="ayuda">Esto se hace <b>una sola vez</b>. Elegís un usuario y una contraseña, y pegás una clave de GitHub. La clave queda guardada <b>cifrada</b> en tu repositorio: solo se puede abrir con tu usuario y contraseña, desde cualquier dispositivo.</p>
+        <div class="fila2">
+            <div class="campo"><label for="nUsuario">Usuario</label><input id="nUsuario" autocomplete="username"></div>
+            <div></div>
+            <div class="campo"><label for="nClave">Contraseña (mínimo 10 caracteres)</label><input type="password" id="nClave" autocomplete="new-password"></div>
+            <div class="campo"><label for="nClave2">Repetir contraseña</label><input type="password" id="nClave2" autocomplete="new-password"></div>
+        </div>
+        <b style="font-size:14px;color:var(--mag-osc)">Clave de GitHub — cómo crearla:</b>
         <ol>
             <li>Entrá a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
             <li>Nombre: <i>Panel CV</i>. En <b>Expiration</b> elegí el tiempo que quieras.</li>
@@ -150,13 +167,9 @@ main { max-width: 1200px; margin: 0 auto; padding: 24px; }
             <li>En <b>Permissions → Repository permissions → Contents</b> elegí <b>Read and write</b>.</li>
             <li>Tocá <b>Generate token</b>, copiala y pegala acá abajo.</li>
         </ol>
-        <div class="campo">
-            <label for="token">Clave de GitHub</label>
-            <input type="password" id="token" placeholder="github_pat_…" autocomplete="off">
-        </div>
-        <label class="check"><input type="checkbox" id="recordar" checked> Recordarla en esta computadora</label>
-        <button class="btn btn--prim" id="btnEntrar"><i class="bx bx-log-in"></i> Entrar</button>
-        <div class="msg" id="msgAcceso"></div>
+        <div class="campo"><label for="token">Clave de GitHub</label><input type="password" id="token" placeholder="github_pat_…" autocomplete="off"></div>
+        <button class="btn btn--prim" id="btnCrear"><i class="bx bx-check-shield"></i> Crear acceso</button>
+        <div class="msg" id="msgConfig"></div>
     </section>
 
     <!-- ============ PANEL ============ -->
@@ -308,39 +321,132 @@ function niveles(d) {
     return r;
 }
 
-/* ---------- acceso ---------- */
-async function entrar(t, recordar) {
-    token = t.trim();
-    if (!token) { mensaje("msgAcceso", "Pegá tu clave de GitHub.", "error"); return; }
-    $("btnEntrar").disabled = true; mensaje("msgAcceso", "Conectando…");
-    try {
-        const r = await gh(API + "?ref=main&t=" + Date.now());
-        sha = r.sha;
-        original = leerDatos(b64aTexto(r.content));
-        datos = copia(original);
-        try { recordar ? localStorage.setItem("cvToken", token) : localStorage.removeItem("cvToken"); } catch (e) {}
-        $("vistaAcceso").classList.add("oculto");
-        $("vistaPanel").classList.remove("oculto");
-        $("btnSalir").classList.remove("oculto");
-        $("estado").textContent = "Conectado a " + REPO;
-        dibujar();
-    } catch (e) {
-        token = "";
-        const txt = e.status === 401 ? "La clave no es válida o venció." :
-                    e.status === 404 ? "La clave no tiene acceso al repositorio cesar385/CV." :
-                    "No se pudo conectar: " + e.message;
-        mensaje("msgAcceso", txt, "error");
-    } finally { $("btnEntrar").disabled = false; }
+/* ---------- acceso con usuario y contraseña ----------
+   La clave de GitHub se guarda CIFRADA (AES-GCM) en panel-acceso.json.
+   La llave para descifrarla sale de tu usuario + contraseña (PBKDF2,
+   600.000 vueltas), así que sin ellos el archivo no sirve de nada. */
+const ACCESO = "panel-acceso.json";
+const API_ACCESO = `https://api.github.com/repos/${REPO}/contents/${ACCESO}`;
+const ITER = 600000;
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const deB64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+
+async function llave(usuario, clave, sal) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(usuario.trim().toLowerCase() + "\u0000" + clave), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt: sal, iterations: ITER, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+async function cifrar(usuario, clave, tok) {
+    const sal = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const k = await llave(usuario, clave, sal);
+    const datosC = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, new TextEncoder().encode(JSON.stringify({ token: tok })));
+    return { v: 1, iter: ITER, sal: b64(sal), iv: b64(iv), datos: b64(datosC) };
+}
+async function descifrar(usuario, clave, a) {
+    const k = await llave(usuario, clave, deB64(a.sal));
+    const plano = await crypto.subtle.decrypt({ name: "AES-GCM", iv: deB64(a.iv) }, k, deB64(a.datos));
+    return JSON.parse(new TextDecoder().decode(plano)).token;
 }
 
-$("btnEntrar").onclick = () => entrar($("token").value, $("recordar").checked);
-$("token").addEventListener("keydown", e => { if (e.key === "Enter") $("btnEntrar").click(); });
+let acceso = null;
+async function guardarAcceso(obj, mensajeCommit) {
+    let shaA;
+    try { shaA = (await gh(API_ACCESO + "?ref=main&t=" + Date.now())).sha; } catch (e) { if (e.status !== 404) throw e; }
+    await gh(API_ACCESO, { method: "PUT", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: mensajeCommit, content: textoAb64(JSON.stringify(obj, null, 2) + "\n"), sha: shaA, branch: "main" }) });
+}
+
+async function conectar() {
+    // con el token ya descifrado, lee datos.js y abre el panel
+    const r = await gh(API + "?ref=main&t=" + Date.now());
+    sha = r.sha;
+    original = leerDatos(b64aTexto(r.content));
+    datos = copia(original);
+    try { sessionStorage.setItem("cvSesion", token); } catch (e) {}
+    ["vistaLogin", "vistaConfig"].forEach(id => $(id).classList.add("oculto"));
+    $("vistaPanel").classList.remove("oculto");
+    $("btnSalir").classList.remove("oculto");
+    $("btnAcceso").classList.remove("oculto");
+    $("estado").textContent = "Conectado a " + REPO;
+    dibujar();
+}
+
+function errorGitHub(e) {
+    return e.status === 401 ? "La clave de GitHub no es válida o venció. Pedí una nueva y usá «Cambiar acceso»." :
+           e.status === 404 ? "La clave de GitHub no tiene acceso al repositorio cesar385/CV." :
+           e.status === 403 ? "La clave de GitHub no tiene permiso de escritura (Contents: Read and write)." :
+           "No se pudo conectar con GitHub: " + e.message;
+}
+
+async function login() {
+    const u = $("usuario").value, c = $("clave").value;
+    if (!u.trim() || !c) return mensaje("msgLogin", "Completá usuario y contraseña.", "error");
+    $("btnLogin").disabled = true; mensaje("msgLogin", "Verificando…");
+    try {
+        try { token = await descifrar(u, c, acceso); }
+        catch (e) { token = ""; return mensaje("msgLogin", "Usuario o contraseña incorrectos.", "error"); }
+        await conectar();
+    } catch (e) { token = ""; mensaje("msgLogin", errorGitHub(e), "error"); }
+    finally { $("btnLogin").disabled = false; $("clave").value = ""; }
+}
+
+async function crearAcceso() {
+    const u = $("nUsuario").value.trim(), c = $("nClave").value, c2 = $("nClave2").value, t = $("token").value.trim();
+    if (!u) return mensaje("msgConfig", "Elegí un usuario.", "error");
+    if (c.length < 10) return mensaje("msgConfig", "La contraseña tiene que tener al menos 10 caracteres.", "error");
+    if (c !== c2) return mensaje("msgConfig", "Las contraseñas no coinciden.", "error");
+    if (!t) return mensaje("msgConfig", "Pegá la clave de GitHub.", "error");
+    $("btnCrear").disabled = true; mensaje("msgConfig", "Verificando la clave de GitHub y guardando tu acceso…");
+    token = t;
+    try {
+        await gh(API + "?ref=main&t=" + Date.now());           // la clave sirve para leer
+        acceso = await cifrar(u, c, t);
+        await guardarAcceso(acceso, "Crea el acceso cifrado al panel del CV"); // y para escribir
+        ["nClave", "nClave2", "token"].forEach(id => $(id).value = "");
+        await conectar();
+    } catch (e) { token = ""; mensaje("msgConfig", errorGitHub(e), "error"); }
+    finally { $("btnCrear").disabled = false; }
+}
+
+$("btnLogin").onclick = login;
+["usuario", "clave"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") login(); }));
+$("btnCrear").onclick = crearAcceso;
+
 $("btnSalir").onclick = () => {
     if (hayCambios() && !confirm("Tenés cambios sin publicar. ¿Salir igual?")) return;
-    try { localStorage.removeItem("cvToken"); } catch (e) {}
+    try { sessionStorage.removeItem("cvSesion"); } catch (e) {}
     location.reload();
 };
-try { const t = localStorage.getItem("cvToken"); if (t) { $("token").value = t; entrar(t, true); } } catch (e) {}
+
+$("btnAcceso").onclick = () => {
+    const u = prompt("Nuevo usuario:"); if (!u || !u.trim()) return;
+    const c = prompt("Nueva contraseña (mínimo 10 caracteres):"); if (!c) return;
+    if (c.length < 10) return alert("La contraseña tiene que tener al menos 10 caracteres.");
+    if (prompt("Repetí la nueva contraseña:") !== c) return alert("Las contraseñas no coinciden.");
+    const t = prompt("Clave de GitHub (dejá vacío para seguir usando la actual):") || token;
+    (async () => {
+        try {
+            const anterior = token; token = t;
+            await gh(API + "?ref=main&t=" + Date.now());
+            acceso = await cifrar(u, c, t);
+            await guardarAcceso(acceso, "Actualiza el acceso cifrado al panel del CV");
+            alert("Listo: tu acceso se actualizó. La próxima vez entrá con el usuario y la contraseña nuevos.");
+        } catch (e) { alert(errorGitHub(e)); }
+    })();
+};
+
+// inicio: ¿ya hay sesión abierta en esta pestaña? ¿ya existe el acceso?
+(async () => {
+    try { localStorage.removeItem("cvToken"); } catch (e) {}   // limpia la versión anterior del panel
+    try {
+        const t = sessionStorage.getItem("cvSesion");
+        if (t) { token = t; try { return await conectar(); } catch (e) { token = ""; sessionStorage.removeItem("cvSesion"); } }
+    } catch (e) {}
+    try {
+        const r = await fetch(ACCESO + "?t=" + Date.now(), { cache: "no-store" });
+        if (r.ok) { acceso = await r.json(); $("vistaLogin").classList.remove("oculto"); $("usuario").focus(); return; }
+    } catch (e) {}
+    $("vistaConfig").classList.remove("oculto");
+})();
 
 /* ---------- dibujo ---------- */
 function hayCambios() { return datos && JSON.stringify(datos) !== JSON.stringify(original); }
