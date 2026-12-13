@@ -82,6 +82,7 @@ const FORMACION = [
         anio: "2026",
         titulo: "Técnico Universitario en Gestión e Innovación Pública",
         egreso: "2026",
+        lugar: "Facultad de Trabajo Social, UNER",
         capacidades: [
             "Liderar procesos de cambio organizacional",
             "Gestionar la innovación en el ámbito público",
@@ -90,8 +91,7 @@ const FORMACION = [
             "Evaluar la adopción de nuevas tecnologías en el Estado",
             "Articular actores públicos, privados y de la sociedad civil"
         ],
-        lugar: "Fac. de Trabajo Social, UNER",
-        suma: { adm: 15, datos: 10 }
+        suma: { datos: 10, adm: 15 }
     },
     {
         anio: "2020 – En curso",
