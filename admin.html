@@ -533,7 +533,7 @@ function abrirForm(i) {
 
     let html = "";
     if (seccion === "HABILIDADES") {
-        html = `<div class="campo"><label>Nombre de la habilidad</label><input name="nombre" value="${esc(it.nombre)}" placeholder="Ej: Diseño gráfico"></div> +
+        html = `<div class="campo"><label>Nombre de la habilidad</label><input name="nombre" value="${esc(it.nombre)}" placeholder="Ej: Diseño gráfico"></div>` +
             `<div class="campo"><label>Palabras clave para los ATS (una por línea)</label><textarea name="claves" placeholder="Ej: Microsoft Excel&#10;Atención al cliente">${esc((it.claves || []).join("\n"))}</textarea></div>`;
     } else {
         html += `<div class="campo"><label>Título / nombre</label><input name="titulo" value="${esc(it.titulo)}" placeholder="Ej: Curso de Excel avanzado"></div>`;
