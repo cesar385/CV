@@ -87,6 +87,8 @@ main { max-width: 1200px; margin: 0 auto; padding: 24px; }
 }
 .tab.activa { background: var(--degrade); color: #fff; border-color: transparent; }
 .tab span { font-weight: 400; opacity: .8; }
+.item--oculto { opacity: .55; border-left-style: dashed !important; }
+.chip--oculto { background: #eee !important; color: #555 !important; }
 .iconos { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; }
 .icono { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border: 1px solid #e6dbe3; border-radius: 12px; cursor: pointer; background: #fff; }
 .icono input { display: none; }
@@ -213,6 +215,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 24px; }
                     <button class="btn btn--prim btn--chico" id="btnAgregar"><i class="bx bx-plus"></i> Agregar</button>
                 </div>
                 <p class="ayuda" id="ayudaLista"></p>
+                <p class="ayuda"><i class="bx bx-hide"></i> "Ocultar" lo saca del CV sin borrarlo (y deja de sumar puntos). Lo podés volver a mostrar cuando quieras.</p>
                 <div id="lista"></div>
             </div>
             <div class="card oculto" id="cardPerfil">
@@ -380,19 +383,19 @@ function escribirDatos(d) {
    - enCurso: true → cuenta la mitad de los puntos hasta que lo termines.
    ===================================================================== */
 `;
-    const habs = "[\n" + d.HABILIDADES.map(h => `    { id: ${JSON.stringify(h.id)}, nombre: ${JSON.stringify(h.nombre)}${h.claves && h.claves.length ? ", claves: " + JSON.stringify(h.claves).replace(/","/g, '", "') : ""} }`).join(",\n") + "\n]";
+    const habs = "[\n" + d.HABILIDADES.map(h => `    { id: ${JSON.stringify(h.id)}, nombre: ${JSON.stringify(h.nombre)}${h.claves && h.claves.length ? ", claves: " + JSON.stringify(h.claves).replace(/","/g, '", "') : ""}${h.oculto ? ", oculto: true" : ""} }`).join(",\n") + "\n]";
     return cab + "\n/* ---------- Perfil profesional (un texto por párrafo) ---------- */\nconst PERFIL = " + aJS(d.PERFIL || [], 0) + ";\n\n" +
         "const HABILIDADES = " + habs + ";\n\n" +
         "/* ---------- Formación (títulos, carreras y cursos) ---------- */\nconst FORMACION = " + aJS(d.FORMACION, 0) + ";\n\n" +
         "/* ---------- Experiencia laboral ---------- */\nconst EXPERIENCIA = " + aJS(d.EXPERIENCIA, 0) + ";\n\n" +
         "/* ---------- Proyectos (también suman a las habilidades) ---------- */\nconst PROYECTOS = " + aJS(d.PROYECTOS, 0) + ";\n\n" +
         "/* ---------- Barra \"Contactame o mirá mis trabajos\" (ícono de Boxicons, nombre y enlace) ---------- */\nconst REDES = [\n" +
-        (d.REDES || []).map(r => `    { icono: ${JSON.stringify(r.icono)}, nombre: ${JSON.stringify(r.nombre)}, url: ${JSON.stringify(r.url)} }`).join(",\n") + "\n];\n";
+        (d.REDES || []).map(r => `    { icono: ${JSON.stringify(r.icono)}, nombre: ${JSON.stringify(r.nombre)}, url: ${JSON.stringify(r.url)}${r.oculto ? ", oculto: true" : ""} }`).join(",\n") + "\n];\n";
 }
 
 /* ---------- cálculo de habilidades (igual que en el CV) ---------- */
 function niveles(d) {
-    const fuentes = [...d.FORMACION, ...d.EXPERIENCIA, ...d.PROYECTOS];
+    const fuentes = [...d.FORMACION, ...d.EXPERIENCIA, ...d.PROYECTOS].filter(f => !f.oculto);
     const r = {};
     d.HABILIDADES.forEach(h => {
         let t = 0;
@@ -568,7 +571,8 @@ function dibujar() {
             if (it.capacidades && it.capacidades.length) chips += `<span class="chip">${it.capacidades.length} capacidades</span>`;
             Object.entries(it.suma || {}).filter(([, v]) => v > 0).forEach(([k, v]) => chips += `<span class="chip">+${v} ${esc(nombreHab(k))}</span>`);
         }
-        return `<div class="item">
+        if (it.oculto) chips = `<span class="chip chip--oculto"><i class="bx bx-hide"></i> Oculto en el CV</span>` + chips;
+        return `<div class="item ${it.oculto ? "item--oculto" : ""}">
             <div class="item__txt">
                 <div class="item__titulo">${esc(titulo)}</div>
                 <div class="item__sub">${sub}</div>
@@ -577,6 +581,7 @@ function dibujar() {
             <div class="item__btns">
                 <button class="btn btn--sec btn--chico" data-a="subir" data-i="${i}" title="Subir" ${i === 0 ? "disabled" : ""}><i class="bx bx-up-arrow-alt"></i></button>
                 <button class="btn btn--sec btn--chico" data-a="bajar" data-i="${i}" title="Bajar" ${i === lista.length - 1 ? "disabled" : ""}><i class="bx bx-down-arrow-alt"></i></button>
+                <button class="btn btn--sec btn--chico" data-a="ocultar" data-i="${i}" title="${it.oculto ? "Mostrar en el CV" : "Ocultar del CV (sin borrarlo)"}"><i class="bx ${it.oculto ? "bx-show" : "bx-hide"}"></i> ${it.oculto ? "Mostrar" : "Ocultar"}</button>
                 <button class="btn btn--sec btn--chico" data-a="editar" data-i="${i}"><i class="bx bx-edit"></i> Editar</button>
                 <button class="btn btn--peligro btn--chico" data-a="borrar" data-i="${i}" title="Borrar"><i class="bx bx-trash"></i></button>
             </div>
@@ -591,6 +596,8 @@ function dibujar() {
     $("previa").innerHTML = datos.HABILIDADES.map(h => {
         const d = (ahora[h.id] ?? 0) - (antes[h.id] ?? 0);
         const delta = d ? `<span class="hab__delta ${d > 0 ? "mas" : "menos"}">${d > 0 ? "+" : ""}${d}</span>` : "";
+        if (h.oculto) return `<div class="hab" style="opacity:.45"><div class="hab__top"><span>${esc(h.nombre)} <small>(oculta)</small></span><b>${ahora[h.id]}%</b></div>
+                <div class="hab__riel"><div class="hab__fill" style="width:${ahora[h.id]}%"></div></div></div>`;
         return `<div class="hab"><div class="hab__top"><span>${esc(h.nombre)}${delta}</span><b>${ahora[h.id]}%</b></div>
                 <div class="hab__riel"><div class="hab__fill" style="width:${ahora[h.id]}%"></div></div></div>`;
     }).join("");
@@ -615,6 +622,7 @@ function accion(a, i) {
         } else if (!confirm(`¿Borrar "${nom}"?`)) return;
         lista.splice(i, 1);
     }
+    if (a === "ocultar") { if (lista[i].oculto) delete lista[i].oculto; else lista[i].oculto = true; }
     if (a === "editar") return abrirForm(i);
     dibujar();
 }
@@ -709,6 +717,7 @@ $("btnGuardar").onclick = () => {
         const url = armarEnlace(v("url"), icono);
         if (!url) return alert("Poné el enlace (una dirección web, un email o un número de WhatsApp).");
         it = { icono, nombre, url };
+        if (previo.oculto) it.oculto = true;
         if (editando === null) lista.push(it); else lista[editando] = it;
         $("modal").classList.remove("abierto");
         return dibujar();
@@ -723,6 +732,7 @@ $("btnGuardar").onclick = () => {
         const claves = v("claves").split("\n").map(x => x.trim()).filter(Boolean);
         it = { id, nombre };
         if (claves.length) it.claves = claves;
+        if (previo.oculto) it.oculto = true;
     } else {
         const titulo = v("titulo"); if (!titulo) return alert("Poné el título.");
         it = { ...previo };

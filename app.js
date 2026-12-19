@@ -1,3 +1,11 @@
+// ============ 0. Lo que ocultaste desde el panel no se muestra ni suma puntos ============
+[typeof FORMACION !== "undefined" && FORMACION, typeof EXPERIENCIA !== "undefined" && EXPERIENCIA,
+ typeof PROYECTOS !== "undefined" && PROYECTOS, typeof HABILIDADES !== "undefined" && HABILIDADES,
+ typeof REDES !== "undefined" && REDES].forEach(lista => {
+    if (!Array.isArray(lista)) return;
+    for (let i = lista.length - 1; i >= 0; i--) if (lista[i] && lista[i].oculto) lista.splice(i, 1);
+});
+
 /* =====================================================================
    Los datos están en datos.js — acá no hace falta tocar nada.
    ===================================================================== */
