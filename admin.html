@@ -209,6 +209,14 @@ main { max-width: 1200px; margin: 0 auto; padding: 24px; }
                 <p class="ayuda" id="ayudaLista"></p>
                 <div id="lista"></div>
             </div>
+            <div class="card oculto" id="cardPerfil">
+                <h2>Perfil profesional</h2>
+                <p class="ayuda">El texto de presentación que aparece en "Sobre mí". Dejá una línea en blanco para empezar otro párrafo. Después tocá "Publicar cambios".</p>
+                <div class="campo"><textarea id="txtPerfil" rows="10" style="min-height:220px"></textarea></div>
+                <p class="ayuda" id="cuentaPerfil"></p>
+                <h3 class="sub">Así se ve</h3>
+                <div id="previaPerfil" style="background:var(--mag-cla);border-radius:14px;padding:14px 16px;line-height:1.6;color:var(--osc)"></div>
+            </div>
             <div class="card oculto" id="cardApariencia">
                 <h2>Apariencia</h2>
                 <p class="ayuda">Elegí los colores y las fotos de tu CV. Se publican con el botón "Guardar apariencia" de abajo.</p>
@@ -327,7 +335,9 @@ async function gh(url, opciones = {}) {
 /* ---------- leer y escribir datos.js ---------- */
 function leerDatos(codigo) {
     // datos.js es tu propio archivo: se ejecuta aparte para obtener las listas
-    return new Function(codigo + "\n;return { HABILIDADES, FORMACION, EXPERIENCIA, PROYECTOS };")();
+    const d = new Function(codigo + "\n;return { PERFIL: typeof PERFIL !== 'undefined' ? PERFIL : [], HABILIDADES, FORMACION, EXPERIENCIA, PROYECTOS };")();
+    if (typeof d.PERFIL === "string") d.PERFIL = [d.PERFIL];
+    return d;
 }
 
 function aJS(valor, nivel) {
@@ -364,7 +374,8 @@ function escribirDatos(d) {
    ===================================================================== */
 `;
     const habs = "[\n" + d.HABILIDADES.map(h => `    { id: ${JSON.stringify(h.id)}, nombre: ${JSON.stringify(h.nombre)}${h.claves && h.claves.length ? ", claves: " + JSON.stringify(h.claves).replace(/","/g, '", "') : ""} }`).join(",\n") + "\n]";
-    return cab + "\nconst HABILIDADES = " + habs + ";\n\n" +
+    return cab + "\n/* ---------- Perfil profesional (un texto por párrafo) ---------- */\nconst PERFIL = " + aJS(d.PERFIL || [], 0) + ";\n\n" +
+        "const HABILIDADES = " + habs + ";\n\n" +
         "/* ---------- Formación (títulos, carreras y cursos) ---------- */\nconst FORMACION = " + aJS(d.FORMACION, 0) + ";\n\n" +
         "/* ---------- Experiencia laboral ---------- */\nconst EXPERIENCIA = " + aJS(d.EXPERIENCIA, 0) + ";\n\n" +
         "/* ---------- Proyectos (también suman a las habilidades) ---------- */\nconst PROYECTOS = " + aJS(d.PROYECTOS, 0) + ";\n";
@@ -517,12 +528,15 @@ function dibujar() {
     // pestañas
     $("tabs").innerHTML = Object.entries(SECCIONES).map(([k, s]) =>
         `<button class="tab ${k === seccion ? "activa" : ""}" data-s="${k}">${s.nombre} <span>(${datos[k].length})</span></button>`).join("") +
+        `<button class="tab ${seccion === "PERFIL" ? "activa" : ""}" data-s="PERFIL"><i class="bx bxs-user"></i> Perfil profesional</button>` +
         `<button class="tab ${seccion === "APARIENCIA" ? "activa" : ""}" data-s="APARIENCIA"><i class="bx bx-palette"></i> Apariencia</button>`;
     $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { seccion = b.dataset.s; dibujar(); });
 
-    $("cardLista").classList.toggle("oculto", seccion === "APARIENCIA");
+    $("cardLista").classList.toggle("oculto", seccion === "APARIENCIA" || seccion === "PERFIL");
     $("cardApariencia").classList.toggle("oculto", seccion !== "APARIENCIA");
+    $("cardPerfil").classList.toggle("oculto", seccion !== "PERFIL");
     if (seccion === "APARIENCIA") { dibujarApariencia(); }
+    else if (seccion === "PERFIL") { dibujarPerfil(); }
     else {
 
     $("tituloLista").textContent = SECCIONES[seccion].nombre;
@@ -678,6 +692,23 @@ $("btnGuardar").onclick = () => {
     if (editando === null) lista.unshift(it); else lista[editando] = it;
     $("modal").classList.remove("abierto");
     dibujar();
+};
+
+/* ---------- perfil profesional ---------- */
+const parrafos = t => t.split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean);
+function dibujarPerfil(desdeTexto) {
+    if (!desdeTexto) $("txtPerfil").value = (datos.PERFIL || []).join("\n\n");
+    const ps = datos.PERFIL || [];
+    const n = ps.join(" ").length;
+    $("cuentaPerfil").textContent = `${ps.length} párrafo${ps.length === 1 ? "" : "s"} · ${n} caracteres` + (n > 900 ? " · Es largo: conviene que sea breve (unas 4 a 6 líneas)." : "");
+    $("previaPerfil").innerHTML = ps.length ? ps.map(p => `<p style="margin:0 0 8px">${esc(p)}</p>`).join("") : `<em>Sin texto: se va a mostrar el que está ahora en tu CV.</em>`;
+}
+$("txtPerfil").oninput = () => {
+    datos.PERFIL = parrafos($("txtPerfil").value);
+    dibujarPerfil(true);
+    const cambia = hayCambios();
+    $("btnPublicar").disabled = !cambia; $("btnDescartar").disabled = !cambia;
+    $("cambios").textContent = cambia ? "Tenés cambios sin publicar." : "Sin cambios.";
 };
 
 /* ---------- apariencia: colores y fotos ---------- */

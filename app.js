@@ -299,3 +299,13 @@ if (btnReel) {
         });
     }).catch(() => {});
 })();
+
+
+// ============ Perfil profesional (se edita desde el panel) ============
+(function () {
+    if (typeof PERFIL === "undefined") return;
+    const ps = (Array.isArray(PERFIL) ? PERFIL : [PERFIL]).filter(Boolean);
+    const caja = document.querySelector(".profile__txt");
+    if (!ps.length || !caja) return;
+    caja.innerHTML = ps.map(p => `<p>${txt(p)}</p>`).join("");
+})();

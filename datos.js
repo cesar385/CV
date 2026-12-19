@@ -13,6 +13,11 @@
    - enCurso: true → cuenta la mitad de los puntos hasta que lo termines.
    ===================================================================== */
 
+/* ---------- Perfil profesional (un texto por párrafo) ---------- */
+const PERFIL = [
+    "Soy Profesor de Educación Secundaria en Matemática y Técnico en Administración. Desarrollo sistemas web a medida para escuelas, clubes y comercios de mi zona: gestión de socios y cobros, pedidos online, recursos humanos y herramientas para el aula. Creo que unir la educación, la administración y la informática abre muchísimos caminos para crear soluciones reales, y por eso me sigo capacitando en estas áreas."
+];
+
 const HABILIDADES = [
     { id: "web", nombre: "Desarrollo web (HTML5 y CSS3)", claves: ["HTML5", "CSS3", "Diseño responsive", "Git y GitHub", "GitHub Pages", "Vercel", "UX/UI"] },
     { id: "js", nombre: "JavaScript y desarrollo de software", claves: ["JavaScript (ES6+)", "Firebase", "APIs REST", "Aplicaciones web", "Sistemas a medida"] },
