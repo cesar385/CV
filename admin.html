@@ -87,6 +87,12 @@ main { max-width: 1200px; margin: 0 auto; padding: 24px; }
 }
 .tab.activa { background: var(--degrade); color: #fff; border-color: transparent; }
 .tab span { font-weight: 400; opacity: .8; }
+.iconos { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; }
+.icono { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border: 1px solid #e6dbe3; border-radius: 12px; cursor: pointer; background: #fff; }
+.icono input { display: none; }
+.icono i { font-size: 26px; color: var(--mag-osc); }
+.icono small { font-size: 10.5px; color: var(--gris); text-align: center; line-height: 1.2; }
+.icono.elegido { border-color: var(--mag); background: var(--mag-cla); box-shadow: 0 0 0 2px var(--mag-med); }
 /* Apariencia */
 .sub { font-size: 15px; margin: 18px 0 8px; color: var(--mag-osc); }
 .paletas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
@@ -307,7 +313,8 @@ const SECCIONES = {
     FORMACION:   { nombre: "Formación",   ayuda: "Títulos, carreras y cursos. Si es un título obtenido, poné el año de egreso para que aparezca en Capacidades." },
     EXPERIENCIA: { nombre: "Experiencia", ayuda: "Trabajos y actividades. Los puntos que le des suman a tus habilidades." },
     PROYECTOS:   { nombre: "Proyectos",   ayuda: "Sistemas y páginas que hiciste. Suman puntos a tus habilidades." },
-    HABILIDADES: { nombre: "Habilidades", ayuda: "Las barras del CV. Cada curso, trabajo o proyecto les suma puntos (máximo 100%)." }
+    HABILIDADES: { nombre: "Habilidades", ayuda: "Las barras del CV. Cada curso, trabajo o proyecto les suma puntos (máximo 100%)." },
+    REDES:       { nombre: "Contacto",    ayuda: "Los íconos de la barra \"Contactame o mirá mis trabajos\". Ordenalos con las flechas: el de arriba va primero." }
 };
 
 /* ---------- utilidades ---------- */
@@ -335,7 +342,7 @@ async function gh(url, opciones = {}) {
 /* ---------- leer y escribir datos.js ---------- */
 function leerDatos(codigo) {
     // datos.js es tu propio archivo: se ejecuta aparte para obtener las listas
-    const d = new Function(codigo + "\n;return { PERFIL: typeof PERFIL !== 'undefined' ? PERFIL : [], HABILIDADES, FORMACION, EXPERIENCIA, PROYECTOS };")();
+    const d = new Function(codigo + "\n;return { PERFIL: typeof PERFIL !== 'undefined' ? PERFIL : [], HABILIDADES, FORMACION, EXPERIENCIA, PROYECTOS, REDES: typeof REDES !== 'undefined' ? REDES : [] };")();
     if (typeof d.PERFIL === "string") d.PERFIL = [d.PERFIL];
     return d;
 }
@@ -378,7 +385,9 @@ function escribirDatos(d) {
         "const HABILIDADES = " + habs + ";\n\n" +
         "/* ---------- Formación (títulos, carreras y cursos) ---------- */\nconst FORMACION = " + aJS(d.FORMACION, 0) + ";\n\n" +
         "/* ---------- Experiencia laboral ---------- */\nconst EXPERIENCIA = " + aJS(d.EXPERIENCIA, 0) + ";\n\n" +
-        "/* ---------- Proyectos (también suman a las habilidades) ---------- */\nconst PROYECTOS = " + aJS(d.PROYECTOS, 0) + ";\n";
+        "/* ---------- Proyectos (también suman a las habilidades) ---------- */\nconst PROYECTOS = " + aJS(d.PROYECTOS, 0) + ";\n\n" +
+        "/* ---------- Barra \"Contactame o mirá mis trabajos\" (ícono de Boxicons, nombre y enlace) ---------- */\nconst REDES = [\n" +
+        (d.REDES || []).map(r => `    { icono: ${JSON.stringify(r.icono)}, nombre: ${JSON.stringify(r.nombre)}, url: ${JSON.stringify(r.url)} }`).join(",\n") + "\n];\n";
 }
 
 /* ---------- cálculo de habilidades (igual que en el CV) ---------- */
@@ -548,6 +557,9 @@ function dibujar() {
         let titulo, sub = "", chips = "";
         if (seccion === "HABILIDADES") {
             titulo = it.nombre; sub = "id: " + it.id;
+        } else if (seccion === "REDES") {
+            titulo = it.nombre; sub = esc(it.url);
+            chips = `<span class="chip" style="font-size:20px;padding:4px 10px"><i class="bx ${esc(it.icono)}"></i></span>`;
         } else {
             titulo = it.titulo;
             sub = [it.anio, it.lugar, it.url].filter(Boolean).map(esc).join(" · ");
@@ -607,6 +619,24 @@ function accion(a, i) {
     dibujar();
 }
 
+/* ---------- íconos para la barra de contacto ---------- */
+const ICONOS = [
+    ["WhatsApp", "bxl-whatsapp"], ["Facebook", "bxl-facebook"], ["Instagram", "bxl-instagram"], ["Email", "bx-envelope"],
+    ["LinkedIn", "bxl-linkedin"], ["GitHub", "bxl-github"], ["TikTok", "bxl-tiktok"], ["YouTube", "bxl-youtube"],
+    ["X / Twitter", "bxl-twitter"], ["Telegram", "bxl-telegram"], ["Teléfono", "bx-phone"], ["Sitio web", "bx-globe"],
+    ["Portfolio", "bx-briefcase"], ["CV en PDF", "bx-file"], ["Ubicación", "bx-map"], ["Behance", "bxl-behance"],
+    ["Pinterest", "bxl-pinterest"], ["Discord", "bxl-discord"], ["Spotify", "bxl-spotify"], ["Calendario", "bx-calendar"]
+];
+function armarEnlace(u, icono) {
+    u = (u || "").trim(); if (!u) return "";
+    if (/^(https?:|mailto:|tel:)/i.test(u)) return u;
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u)) return "mailto:" + u;
+    const dig = u.replace(/[^\d]/g, "");
+    if (icono === "bxl-whatsapp" && dig.length >= 8 && /^[\d\s+()-]+$/.test(u)) return "https://wa.me/" + dig;
+    if (icono === "bx-phone" && dig.length >= 6 && /^[\d\s+()-]+$/.test(u)) return "tel:+" + dig;
+    return "https://" + u.replace(/^\/+/, "");
+}
+
 /* ---------- formulario ---------- */
 function abrirForm(i) {
     editando = (i === undefined || i === null) ? null : i;
@@ -615,6 +645,23 @@ function abrirForm(i) {
     $("modalTitulo").textContent = (editando === null ? "Agregar a " : "Editar en ") + nombre;
 
     let html = "";
+    if (seccion === "REDES") {
+        const actual = it.icono || ICONOS[0][1];
+        html = `<div class="campo"><label>Ícono</label><div class="iconos">` +
+            ICONOS.map(([n, ic]) => `<label class="icono ${ic === actual ? "elegido" : ""}" title="${esc(n)}"><input type="radio" name="icono" value="${esc(ic)}" ${ic === actual ? "checked" : ""}><i class="bx ${esc(ic)}"></i><small>${esc(n)}</small></label>`).join("") +
+            `</div></div>
+            <div class="campo"><label>Nombre (se lee al pasar el mouse)</label><input name="nombre" value="${esc(it.nombre)}" placeholder="Ej: Mi Instagram"></div>
+            <div class="campo"><label>Enlace</label><input name="url" value="${esc(it.url)}" placeholder="https://… · un email · o el número de WhatsApp (ej: 5493454433826)"></div>
+            <p class="ayuda">Para WhatsApp podés poner solo el número con código de país (549 + característica + número). Para email, solo la dirección.</p>`;
+        $("form").innerHTML = html;
+        $("form").querySelectorAll(".icono input").forEach(r => r.onchange = () => {
+            $("form").querySelectorAll(".icono").forEach(l => l.classList.toggle("elegido", l.querySelector("input").checked));
+            const nom = $("form").elements.nombre;
+            if (!nom.value.trim()) nom.value = (ICONOS.find(x => x[1] === r.value) || [""])[0];
+        });
+        $("modal").classList.add("abierto");
+        return;
+    }
     if (seccion === "HABILIDADES") {
         html = `<div class="campo"><label>Nombre de la habilidad</label><input name="nombre" value="${esc(it.nombre)}" placeholder="Ej: Diseño gráfico"></div>` +
             `<div class="campo"><label>Palabras clave para los ATS (una por línea)</label><textarea name="claves" placeholder="Ej: Microsoft Excel&#10;Atención al cliente">${esc((it.claves || []).join("\n"))}</textarea></div>`;
@@ -656,6 +703,16 @@ $("btnGuardar").onclick = () => {
     const lista = datos[seccion];
     const previo = editando === null ? {} : lista[editando];
     let it;
+    if (seccion === "REDES") {
+        const icono = (f.querySelector('input[name="icono"]:checked') || {}).value || ICONOS[0][1];
+        const nombre = v("nombre") || (ICONOS.find(x => x[1] === icono) || ["Contacto"])[0];
+        const url = armarEnlace(v("url"), icono);
+        if (!url) return alert("Poné el enlace (una dirección web, un email o un número de WhatsApp).");
+        it = { icono, nombre, url };
+        if (editando === null) lista.push(it); else lista[editando] = it;
+        $("modal").classList.remove("abierto");
+        return dibujar();
+    }
     if (seccion === "HABILIDADES") {
         const nombre = v("nombre"); if (!nombre) return alert("Poné el nombre de la habilidad.");
         let id = previo.id;

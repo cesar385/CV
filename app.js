@@ -186,6 +186,16 @@ document.addEventListener("keydown", e => {
 document.getElementById("anio").textContent = new Date().getFullYear();
 
 // ============ Barra "Contactame": se puede comprimir y desplegar ============
+// ============ Íconos de "Contactame o mirá mis trabajos" (se editan desde el panel) ============
+if (typeof REDES !== "undefined" && Array.isArray(REDES) && REDES.length) {
+    const caja = document.querySelector(".rrss__icons");
+    const seguro = u => /^(https?:|mailto:|tel:)/i.test(String(u || "")) ? u : "#";
+    if (caja) caja.innerHTML = REDES.map(r => {
+        const url = seguro(r.url), afuera = /^https?:/i.test(url);
+        return `<a href="${txt(url)}"${afuera ? ' target="_blank" rel="noopener"' : ""} aria-label="${txt(r.nombre)}" title="${txt(r.nombre)}"><i class="bx ${txt(r.icono)}"></i></a>`;
+    }).join("");
+}
+
 const rrss = document.querySelector(".rrss");
 const rrssTxt = document.querySelector(".rrss__txt");
 if (rrss && rrssTxt) {

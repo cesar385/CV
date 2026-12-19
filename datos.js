@@ -183,3 +183,13 @@ const PROYECTOS = [
         suma: { web: 10, js: 10 }
     }
 ];
+
+/* ---------- Barra "Contactame o mirá mis trabajos" (ícono de Boxicons, nombre y enlace) ---------- */
+const REDES = [
+    { icono: "bxl-whatsapp", nombre: "Escribime por WhatsApp", url: "https://wa.me/5493454433826" },
+    { icono: "bxl-facebook", nombre: "Mi Facebook", url: "https://web.facebook.com/cesar.sciancalepore" },
+    { icono: "bxl-instagram", nombre: "Mi Instagram", url: "https://www.instagram.com/cesar_danderfert/" },
+    { icono: "bx-envelope", nombre: "Enviame un email", url: "mailto:cesardanderfert.95@gmail.com" },
+    { icono: "bxl-linkedin", nombre: "Mi perfil de LinkedIn", url: "https://www.linkedin.com/in/cesardanderfert/" },
+    { icono: "bxl-github", nombre: "Mis proyectos en GitHub", url: "https://github.com/cesar385" }
+];
