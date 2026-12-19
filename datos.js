@@ -136,7 +136,7 @@ const FORMACION = [
 const EXPERIENCIA = [
     {
         anio: "Actualidad",
-        titulo: "Desarrollador web freelance – sistemas a medida",
+        titulo: "Desarrollador web freelance",
         suma: { web: 35, js: 30 }
     },
     {
