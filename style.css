@@ -1758,8 +1758,8 @@ html:has(.page2.entrar) body {
     padding: 4px 10px;
     border-radius: 999px;
     background: #fff;
-    border: 1px solid rgba(214, 0, 128, .28);
-    color: #5b0b3f;
+    border: 1px solid hsla(var(--tono), 100%, 42%, .28);
+    color: var(--color-principal-oscuro);
     white-space: nowrap;
     text-transform: none;
 }

@@ -275,3 +275,27 @@ if (btnReel) {
         document.head.appendChild(meta);
     } catch (e) { /* no frena el CV */ }
 })();
+
+
+// ============ El ícono del logo toma los colores elegidos en el panel ============
+(function () {
+    const imgs = document.querySelectorAll("img.logo__icono");
+    if (!imgs.length || !window.fetch) return;
+    fetch("cv-icono.svg").then(r => r.text()).then(svg => {
+        imgs.forEach((img, n) => {
+            const id = "gLogo" + n;
+            const html = svg
+                .replace(/id="g"/, `id="${id}"`)
+                .replace(/url\(#g\)/g, `url(#${id})`)
+                .replace(/<stop offset="0" stop-color="[^"]*"\s*\/>/, '<stop offset="0" style="stop-color:hsl(var(--tono),100%,40%)"/>')
+                .replace(/<stop offset="1" stop-color="[^"]*"\s*\/>/, '<stop offset="1" style="stop-color:hsl(var(--complementario),100%,48%)"/>');
+            const caja = document.createElement("span");
+            caja.innerHTML = html;
+            const el = caja.querySelector("svg");
+            if (!el) return;
+            el.setAttribute("class", "logo__icono");
+            el.setAttribute("aria-hidden", "true");
+            img.replaceWith(el);
+        });
+    }).catch(() => {});
+})();

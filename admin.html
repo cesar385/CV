@@ -87,6 +87,31 @@ main { max-width: 1200px; margin: 0 auto; padding: 24px; }
 }
 .tab.activa { background: var(--degrade); color: #fff; border-color: transparent; }
 .tab span { font-weight: 400; opacity: .8; }
+/* Apariencia */
+.sub { font-size: 15px; margin: 18px 0 8px; color: var(--mag-osc); }
+.paletas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.paleta { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; border: 1px solid #e6dbe3; background: #fff; cursor: pointer; font: inherit; font-size: 13px; }
+.paleta i { width: 26px; height: 26px; border-radius: 50%; display: block; }
+.paleta.activa { border-color: var(--mag); box-shadow: 0 0 0 2px var(--mag-med); }
+.campo input.arcoiris, .arcoiris { padding: 0; border: 0; -webkit-appearance: none; appearance: none; width: 100%; height: 14px; border-radius: 7px; outline: none;
+    background: linear-gradient(90deg, hsl(0,100%,45%), hsl(60,100%,45%), hsl(120,100%,40%), hsl(180,100%,40%), hsl(240,100%,50%), hsl(300,100%,45%), hsl(359,100%,45%)); }
+.arcoiris::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 3px solid #333; cursor: pointer; }
+.arcoiris::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid #333; cursor: pointer; }
+.muestra { display: grid; grid-template-columns: 150px 1fr; border-radius: 16px; overflow: hidden; border: 1px solid #eee; margin-top: 6px; }
+.muestra__banner { min-height: 170px; background-size: cover; background-position: center; padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; }
+.muestra__banner b { font-size: 15px; line-height: 1.15; }
+.muestra__banner small { font-size: 11px; opacity: .95; }
+.muestra__cuerpo { padding: 14px; display: flex; flex-direction: column; gap: 10px; background: #fff; }
+.muestra__titulo { font-weight: 700; font-size: 18px; }
+.muestra__tarjeta { border-radius: 12px; padding: 10px 12px; font-size: 12px; font-weight: 700; }
+.muestra__riel { height: 10px; border-radius: 6px; margin-top: 8px; }
+.muestra__fill { height: 100%; width: 80%; border-radius: 6px; }
+.muestra__btn { align-self: flex-start; color: #fff; border-radius: 999px; padding: 7px 16px; font-size: 12px; font-weight: 700; }
+.fotos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.foto { border: 1px solid #eee; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.foto label { font-weight: 600; font-size: 13px; }
+.foto img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; background: #f3f3f3; }
+.foto small { color: var(--gris); font-size: 12px; }
 
 /* listas */
 .item {
@@ -176,13 +201,49 @@ main { max-width: 1200px; margin: 0 auto; padding: 24px; }
     <section class="grid oculto" id="vistaPanel">
         <div>
             <div class="tabs" id="tabs"></div>
-            <div class="card">
+            <div class="card" id="cardLista">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
                     <h2 id="tituloLista"></h2>
                     <button class="btn btn--prim btn--chico" id="btnAgregar"><i class="bx bx-plus"></i> Agregar</button>
                 </div>
                 <p class="ayuda" id="ayudaLista"></p>
                 <div id="lista"></div>
+            </div>
+            <div class="card oculto" id="cardApariencia">
+                <h2>Apariencia</h2>
+                <p class="ayuda">Elegí los colores y las fotos de tu CV. Se publican con el botón "Guardar apariencia" de abajo.</p>
+                <h3 class="sub">Colores</h3>
+                <div class="paletas" id="paletas"></div>
+                <div class="campo"><label for="rTono">Color principal</label><input type="range" min="0" max="359" id="rTono" class="arcoiris"></div>
+                <div class="campo"><label for="rComp">Color secundario (el del final del degradé)</label><input type="range" min="0" max="359" id="rComp" class="arcoiris"></div>
+                <div class="muestra" id="muestra">
+                    <div class="muestra__banner" id="mBanner"><b>Julio Cesar Danderfert</b><small>Profesor de Matemática</small></div>
+                    <div class="muestra__cuerpo">
+                        <div class="muestra__titulo" id="mTitulo">Habilidades</div>
+                        <div class="muestra__tarjeta" id="mTarjeta">DESARROLLO WEB<div class="muestra__riel" id="mRiel"><div class="muestra__fill" id="mFill"></div></div></div>
+                        <div class="muestra__btn" id="mBtn">Sobre mí</div>
+                    </div>
+                </div>
+                <h3 class="sub">Fotos</h3>
+                <div class="fotos">
+                    <div class="foto">
+                        <label for="fPortada">Foto de portada (Inicio)</label>
+                        <img id="imgPortada" alt="Foto de portada">
+                        <input type="file" accept="image/*" id="fPortada">
+                        <small>Se ve detrás de tu nombre, con el degradé encima.</small>
+                    </div>
+                    <div class="foto">
+                        <label for="fSobre">Foto de "Sobre mí"</label>
+                        <img id="imgSobre" alt="Foto de Sobre mí">
+                        <input type="file" accept="image/*" id="fSobre">
+                        <small>Mejor vertical, con la cara centrada.</small>
+                    </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+                    <button class="btn btn--prim" id="btnApariencia" disabled><i class="bx bx-cloud-upload"></i> Guardar apariencia</button>
+                    <button class="btn btn--sec btn--chico" id="btnAparienciaDeshacer" disabled><i class="bx bx-undo"></i> Deshacer</button>
+                </div>
+                <div class="msg" id="msgApariencia"></div>
             </div>
         </div>
 
@@ -361,6 +422,7 @@ async function conectar() {
     sha = r.sha;
     original = leerDatos(b64aTexto(r.content));
     datos = copia(original);
+    await cargarTema();
     try { sessionStorage.setItem("cvSesion", token); } catch (e) {}
     ["vistaLogin", "vistaConfig"].forEach(id => $(id).classList.add("oculto"));
     $("vistaPanel").classList.remove("oculto");
@@ -454,8 +516,14 @@ function hayCambios() { return datos && JSON.stringify(datos) !== JSON.stringify
 function dibujar() {
     // pestañas
     $("tabs").innerHTML = Object.entries(SECCIONES).map(([k, s]) =>
-        `<button class="tab ${k === seccion ? "activa" : ""}" data-s="${k}">${s.nombre} <span>(${datos[k].length})</span></button>`).join("");
+        `<button class="tab ${k === seccion ? "activa" : ""}" data-s="${k}">${s.nombre} <span>(${datos[k].length})</span></button>`).join("") +
+        `<button class="tab ${seccion === "APARIENCIA" ? "activa" : ""}" data-s="APARIENCIA"><i class="bx bx-palette"></i> Apariencia</button>`;
     $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { seccion = b.dataset.s; dibujar(); });
+
+    $("cardLista").classList.toggle("oculto", seccion === "APARIENCIA");
+    $("cardApariencia").classList.toggle("oculto", seccion !== "APARIENCIA");
+    if (seccion === "APARIENCIA") { dibujarApariencia(); }
+    else {
 
     $("tituloLista").textContent = SECCIONES[seccion].nombre;
     $("ayudaLista").textContent = SECCIONES[seccion].ayuda;
@@ -490,6 +558,7 @@ function dibujar() {
     }).join("") : `<p class="ayuda">Todavía no hay nada acá.</p>`;
 
     $("lista").querySelectorAll("button[data-a]").forEach(b => b.onclick = () => accion(b.dataset.a, +b.dataset.i));
+    }
 
     // vista previa de habilidades
     const antes = niveles(original), ahora = niveles(datos);
@@ -611,6 +680,134 @@ $("btnGuardar").onclick = () => {
     dibujar();
 };
 
+/* ---------- apariencia: colores y fotos ---------- */
+const API_BASE = `https://api.github.com/repos/${REPO}/contents/`;
+const TEMA_DEF = { tono: 324, complementario: 54, fotos: "0" };
+const FOTOS = { portada: "IMG-56401.png", sobre: "cesar.jpeg" };
+const PALETAS = [["Original", 324, 54], ["Océano", 205, 175], ["Bosque", 145, 75], ["Atardecer", 10, 42],
+                 ["Violeta", 268, 318], ["Uva y limón", 285, 70], ["Cielo", 220, 195], ["Coral", 350, 25]];
+let tema = null, temaOrig = null, temaSha = undefined, nuevasFotos = {};
+
+async function cargarTema() {
+    try {
+        const r = await gh(API_BASE + "tema.js?ref=main&t=" + Date.now());
+        temaSha = r.sha;
+        const m = b64aTexto(r.content).match(/var TEMA = (\{.*?\});/);
+        tema = m ? { ...TEMA_DEF, ...JSON.parse(m[1]) } : { ...TEMA_DEF };
+    } catch (e) {
+        if (e.status !== 404) throw e;
+        temaSha = undefined; tema = { ...TEMA_DEF };
+    }
+    temaOrig = copia(tema); nuevasFotos = {};
+}
+
+function aparienciaCambia() {
+    return !!tema && (tema.tono !== temaOrig.tono || tema.complementario !== temaOrig.complementario || Object.keys(nuevasFotos).length > 0);
+}
+
+const hsl = (h, s, l, a = 1) => `hsla(${h}, ${s}%, ${l}%, ${a})`;
+const fotoActual = k => nuevasFotos[k] || (FOTOS[k] + "?v=" + tema.fotos);
+
+function dibujarApariencia() {
+    const t = tema.tono, c = tema.complementario;
+    $("paletas").innerHTML = PALETAS.map(([n, a, b], i) =>
+        `<button class="paleta ${a === t && b === c ? "activa" : ""}" data-i="${i}" type="button"><i style="background:linear-gradient(135deg, ${hsl(a, 100, 40)}, ${hsl(b, 100, 48)})"></i>${n}</button>`).join("");
+    $("paletas").querySelectorAll(".paleta").forEach(b => b.onclick = () => {
+        const [, a, bb] = PALETAS[+b.dataset.i]; tema.tono = a; tema.complementario = bb; dibujarApariencia();
+    });
+    $("rTono").value = t; $("rComp").value = c;
+    const deg = `linear-gradient(90deg, ${hsl(t, 100, 40)}, ${hsl(c, 100, 48)})`;
+    $("mBanner").style.backgroundImage = `linear-gradient(90deg, ${hsl(t, 100, 40, .75)}, ${hsl(c, 100, 48, .7)}), url("${fotoActual("portada")}")`;
+    $("mTitulo").style.color = hsl(t, 100, 15);
+    $("mTarjeta").style.background = hsl(t, 100, 98); $("mTarjeta").style.color = hsl(t, 100, 15);
+    $("mRiel").style.background = hsl(t, 100, 86);
+    $("mFill").style.background = deg; $("mBtn").style.background = deg;
+    $("imgPortada").src = fotoActual("portada");
+    $("imgSobre").src = fotoActual("sobre");
+    const cambia = aparienciaCambia();
+    $("btnApariencia").disabled = !cambia; $("btnAparienciaDeshacer").disabled = !cambia;
+}
+
+$("rTono").oninput = e => { tema.tono = +e.target.value; dibujarApariencia(); };
+$("rComp").oninput = e => { tema.complementario = +e.target.value; dibujarApariencia(); };
+
+// achica la foto (máx. 1600 px) y la pasa a JPEG para que pese poco
+function achicar(file, max = 1600) {
+    return new Promise((ok, mal) => {
+        const img = new Image();
+        img.onload = () => {
+            const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+            const w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+            const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+            const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, w, h); cx.drawImage(img, 0, 0, w, h);
+            URL.revokeObjectURL(img.src);
+            ok(cv.toDataURL("image/jpeg", .86));
+        };
+        img.onerror = () => mal(new Error("No se pudo leer la imagen. Probá con una foto JPG o PNG."));
+        img.src = URL.createObjectURL(file);
+    });
+}
+[["fPortada", "portada"], ["fSobre", "sobre"]].forEach(([id, k]) => {
+    $(id).onchange = async e => {
+        const f = e.target.files[0]; if (!f) return;
+        try { nuevasFotos[k] = await achicar(f); mensaje("msgApariencia", ""); }
+        catch (err) { mensaje("msgApariencia", err.message, "error"); }
+        e.target.value = "";
+        dibujarApariencia();
+    };
+});
+
+$("btnAparienciaDeshacer").onclick = () => { tema = copia(temaOrig); nuevasFotos = {}; mensaje("msgApariencia", ""); dibujarApariencia(); };
+
+async function shaDe(ruta) {
+    try { return (await gh(API_BASE + ruta + "?ref=main&t=" + Date.now())).sha; }
+    catch (e) { if (e.status === 404) return undefined; throw e; }
+}
+async function subirArchivo(ruta, b64, shaF, msg) {
+    return gh(API_BASE + ruta, { method: "PUT", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg, content: b64, sha: shaF, branch: "main" }) });
+}
+
+$("btnApariencia").onclick = async () => {
+    $("btnApariencia").disabled = true; $("btnAparienciaDeshacer").disabled = true;
+    try {
+        const nuevo = { tono: tema.tono, complementario: tema.complementario, fotos: tema.fotos };
+        const claves = Object.keys(nuevasFotos);
+        for (const k of claves) {
+            mensaje("msgApariencia", "Subiendo foto…");
+            await subirArchivo(FOTOS[k], nuevasFotos[k].split(",")[1], await shaDe(FOTOS[k]), "Cambia una foto del CV desde el panel");
+        }
+        if (claves.length) nuevo.fotos = String(Date.now());
+        mensaje("msgApariencia", "Guardando colores…");
+        const codigo = `/* Colores y fotos del CV. Se edita desde el panel: ⚙ Editar CV > Apariencia. */
+var TEMA = ${JSON.stringify(nuevo)};
+
+(function (t) {
+    var r = document.documentElement.style;
+    r.setProperty("--tono", t.tono);
+    r.setProperty("--complementario", t.complementario);
+    // Si se cambiaron las fotos, se piden con su versión para no ver la vieja guardada
+    if (t.fotos && t.fotos !== "0") {
+        document.write('<style>html .banner{background-image:linear-gradient(90deg,hsla(var(--tono),100%,40%,.75),hsla(var(--complementario),100%,48%,.7)),url(IMG-56401.png?v=' + t.fotos + ')}</style>');
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll('img[src="cesar.jpeg"]').forEach(function (i) { i.src = "cesar.jpeg?v=" + t.fotos; });
+        });
+    }
+})(TEMA);
+`;
+        const r = await subirArchivo("tema.js", textoAb64(codigo), temaSha ?? await shaDe("tema.js"), "Cambia la apariencia del CV desde el panel");
+        temaSha = r.content.sha;
+        tema = nuevo; temaOrig = copia(nuevo); nuevasFotos = {};
+        mensaje("msgApariencia", "¡Listo! En 1 o 2 minutos se ve en tu CV (recargá con Ctrl+Shift+R).", "ok");
+    } catch (e) {
+        const txt = e.status === 403 || e.status === 404 ? "La clave no tiene permiso de escritura (Contents: Read and write)." :
+                    e.status === 409 ? "Algo cambió en GitHub mientras editabas. Recargá el panel y probá de nuevo." :
+                    "No se pudo guardar: " + e.message;
+        mensaje("msgApariencia", txt, "error");
+    }
+    dibujarApariencia();
+};
+
 /* ---------- publicar ---------- */
 $("btnDescartar").onclick = () => { if (confirm("¿Descartar todos los cambios sin publicar?")) { datos = copia(original); dibujar(); } };
 
@@ -637,7 +834,7 @@ $("btnPublicar").onclick = async () => {
     }
 };
 
-window.addEventListener("beforeunload", e => { if (hayCambios()) { e.preventDefault(); e.returnValue = ""; } });
+window.addEventListener("beforeunload", e => { if (hayCambios() || aparienciaCambia()) { e.preventDefault(); e.returnValue = ""; } });
 </script>
 </body>
 </html>
